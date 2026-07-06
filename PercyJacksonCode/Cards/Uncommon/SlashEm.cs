@@ -25,16 +25,15 @@ public class SlashEm : PercyJacksonCard
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        var attackContext = await AttackCommand.CreateContextAsync(CombatState, choiceContext, this);
+        var attackContext = await AttackCommand.CreateContextAsync(CombatState, choiceContext, play);
         try
         {
             for (var attackCount = ResolveEnergyXValue(); attackCount > 0; --attackCount)
             {
                 await PowerCmd.Apply<WoundedPower>(choiceContext, play.Target, DynamicVars["WoundedPower"].BaseValue,
                     Owner.Creature, this);
-                var damageResults = await CreatureCmd.Damage(choiceContext, play.Target, DynamicVars.Damage,
-                    Owner.Creature,
-                    this);
+                var damageResults =
+                    await CreatureCmd.Damage(choiceContext, play.Target, DynamicVars.Damage, this, play);
                 attackContext.AddHit(damageResults);
             }
         }

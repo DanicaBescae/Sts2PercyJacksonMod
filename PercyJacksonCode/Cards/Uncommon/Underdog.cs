@@ -40,7 +40,7 @@ public class Underdog: PercyJacksonCard
     }
 
     public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props, Creature? dealer,
-        CardModel? cardSource)
+        CardModel? cardSource, CardPlay? cardPlay)
     {
         return cardSource != this || target == null || dealer != Owner.Creature || !props.IsPoweredAttack() ||
                target.Monster is { IntendsToAttack: true }

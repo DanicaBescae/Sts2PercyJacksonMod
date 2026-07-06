@@ -22,6 +22,6 @@ public class HurricaneFormPower() : PercyJacksonPower
     {
         if (dealer != Owner || result.UnblockedDamage == 0 || !props.IsPoweredAttack()) return;
         var randomTarget = Owner.Player.RunState.Rng.CombatTargets.NextItem(Owner.CombatState.HittableEnemies);
-        await CreatureCmd.Damage(choiceContext, randomTarget, Amount, ValueProp.Unpowered, (CardModel)null);
+        await CreatureCmd.Damage(choiceContext, randomTarget, Amount, ValueProp.Unpowered, null);
     }
 }

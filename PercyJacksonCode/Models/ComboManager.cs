@@ -41,12 +41,8 @@ public class ComboManager(): CustomSingletonModel(HookType.Combat)
         return Task.CompletedTask;
     }
 
-    public override decimal ModifyDamageMultiplicative(
-        Creature? target,
-        decimal amount,
-        ValueProp props,
-        Creature? dealer,
-        CardModel? cardSource)
+    public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props, Creature? dealer,
+        CardModel? cardSource, CardPlay? cardPlay)
     {
         if (!props.IsPoweredAttack() || cardSource == null ||
             dealer != cardSource.Owner.Creature && dealer != cardSource.Owner.Osty || dealer == null)
