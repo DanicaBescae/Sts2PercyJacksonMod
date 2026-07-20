@@ -8,11 +8,11 @@ using PercyJackson.PercyJacksonCode.Powers;
 
 namespace PercyJackson.PercyJacksonCode.Cards.Common;
 
-public class DoubleEdgedSword: PercyJacksonCard
+public class HesACoward: PercyJacksonCard
 {
-    public DoubleEdgedSword() : base(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+    public HesACoward() : base(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
     {
-        WithDamage(4, 2);
+        WithDamage(3, 1);
         WithVar("HitCount", 2);
         WithPower<StrengthPower>(1);
     }
@@ -21,12 +21,11 @@ public class DoubleEdgedSword: PercyJacksonCard
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await PowerCmd.Apply<DoubledEdgedSwordPower>(choiceContext, Owner.Creature,
+        await PowerCmd.Apply<HesACowardPower>(choiceContext, Owner.Creature,
             DynamicVars["StrengthPower"].BaseValue,
             Owner.Creature, this);
-        await PowerCmd.Apply<DoubledEdgedSwordPower>(choiceContext, play.Target, DynamicVars["StrengthPower"].BaseValue,
+        await PowerCmd.Apply<HesACowardPower>(choiceContext, play.Target, DynamicVars["StrengthPower"].BaseValue,
             Owner.Creature, this);
-        await CommonActions.CardAttack(this, play.Target, DynamicVars.Damage.BaseValue, ValueProp.Move,
-            hitCount: DynamicVars["HitCount"].IntValue).Execute(choiceContext);
+        await CommonActions.CardAttack(this, play, hitCount: DynamicVars["HitCount"].IntValue).Execute(choiceContext);
     }
 }

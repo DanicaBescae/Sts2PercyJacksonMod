@@ -32,7 +32,7 @@ public class PercyJackson : PlaceholderCharacterModel
         ModelDb.Card<DefendPercy>(),
         ModelDb.Card<DefendPercy>(),
         ModelDb.Card<DefendPercy>(),
-        ModelDb.Card<Disarm>(),
+        ModelDb.Card<Feint>(),
         ModelDb.Card<IncomingWave>()
     ];
 

@@ -21,41 +21,50 @@ public class TideManager(): CustomSingletonModel(HookType.Combat)
         ICombatState combatState)
     {
         if (side != CombatSide.Player) return;
-        await ApplyVigorFromTideToAll(choiceContext, combatState.Players);
         foreach (var player in participants.Where(c => c.IsPlayer))
         {
-            await ClearTempMaxTide(player.Player);
+            if (player.Player == null) continue;
+            if (player.Player.PlayerCombatState.Tide().MaxTide > 0)
+                await UpdateTide(player.Player, 1);
         }
     }
 
-    public override Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
+    public override async Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
     {
-        if (side != CombatSide.Player) return Task.CompletedTask;
-        foreach (var player in participants.Where(c => c.IsPlayer))
-        {
-            ClearTempMaxTide(player.Player);
-            player.Player.PlayerCombatState.Tide().TideGainedThisTurn = 0;
-        }
-
-        return Task.CompletedTask;
-    }
-
-    private static async Task ApplyVigorFromTideToAll(PlayerChoiceContext choiceContext, IReadOnlyList<Player> players)
-    {
+        if (side != CombatSide.Player) return;
+        var players = participants.Where(c => c.IsPlayer).ToList();
+        await ApplyVigorFromTideToAll(choiceContext, players);
         foreach (var player in players)
         {
-            if (player.PlayerCombatState.Tide().CurrentTide == 0) continue;
-            var tide = player.PlayerCombatState.Tide().CurrentTide;
-            await PowerCmd.Apply<VigorPower>(choiceContext, player.Creature, tide, player.Creature, null);
+            if (player.Player == null) continue;
+            await ClearTempMaxTide(player.Player);
+            player.Player.PlayerCombatState.Tide().TideGainedThisTurn = 0;
         }
     }
 
-    public static int GetNewTide(Player player, int tideChange, out int numOverflowed, bool negative = false)
+    private static async Task ApplyVigorFromTideToAll(PlayerChoiceContext choiceContext, List<Creature> players)
     {
-        var tideCombatState = player.PlayerCombatState.Tide();
-        var tide = tideCombatState.CurrentTide;
-        numOverflowed = negative ? 0 : Mathf.FloorToInt((tideChange + tide) / tideCombatState.MaxTide);
-        return negative ? Math.Max(tide - tideChange, 0) : Mathf.PosMod(tideChange + tide, tideCombatState.MaxTide);
+        foreach (var creature in players)
+        {
+            if (creature.Player == null) continue;
+            var player = creature.Player;
+            if (player.PlayerCombatState.Tide().CurrentTide == 0) continue;
+            var tide = player.PlayerCombatState.Tide().CurrentTide;
+            var maxTide = player.PlayerCombatState.Tide().MaxTide;
+            await PowerCmd.Apply<VigorPower>(choiceContext, player.Creature, Math.Min(tide, maxTide), player.Creature,
+                null);
+        }
+    }
+
+    public static async Task Unleash(PlayerChoiceContext choiceContext, ICombatState combatState, Player player, int amount)
+    {
+        var actualUnleashAmount = Math.Min(player.PlayerCombatState.Tide().CurrentTide, amount);
+        await UpdateTide(player, amount, true);
+        for (var i = 0; i < actualUnleashAmount; i++)
+        {
+            await CreatureCmd.Damage(choiceContext, combatState.HittableEnemies.ToList(), actualUnleashAmount,
+                ValueProp.Unpowered, player.Creature);
+        }
     }
 
     public static async Task UpdateTide(Player player, int tideChange, bool negative = false)
@@ -71,7 +80,7 @@ public class TideManager(): CustomSingletonModel(HookType.Combat)
         var tide = player.PlayerCombatState.Tide();
         var actualTideChange = negative ? tideChange * -1 : tideChange;
         
-        if (negative && tide.CurrentTide == tide.MaxTide) tide.CurrentTide += actualTideChange;
+        if (negative && tide.CurrentTide == tide.MaxTide) tide.CurrentTide -= tideChange;
         
         if (temporary) tide.TempMaxTide = tide.MaxTide + actualTideChange;
         else tide.MaxTide += actualTideChange;
@@ -88,36 +97,16 @@ public class TideManager(): CustomSingletonModel(HookType.Combat)
     private static async Task RaiseTide(Player player, int tideChange)
     {
         var tideCombatState = player.PlayerCombatState.Tide();
-        if (tideCombatState.CurrentTide + tideChange > tideCombatState.MaxTide)
-            await IncreaseMaxTideFromOverflow(player, tideChange);
-        else tideCombatState.CurrentTide += tideChange;
+        tideCombatState.CurrentTide += tideChange;
         tideCombatState.TideGainedThisCombat += tideChange;
         tideCombatState.TideGainedThisTurn += tideChange;
+        await Task.CompletedTask;
     }
 
     private static async Task LowerTide(Player player, int tideChange)
     {
         var tideCombatState = player.PlayerCombatState.Tide();
-        if (tideCombatState.CurrentTide - tideChange > 0) player.PlayerCombatState.Tide().CurrentTide -= tideChange;
+        tideCombatState.CurrentTide = Math.Max(0, tideCombatState.CurrentTide - tideChange);
         await Task.CompletedTask;
-    }
-
-    private static async Task IncreaseMaxTideFromOverflow(Player player, int tideChange)
-    {
-        var tideCombatState = player.PlayerCombatState.Tide();
-        var previousTide = tideCombatState.CurrentTide;
-        var maxTide = tideCombatState.MaxTide;
-        var tideLeft = previousTide + tideChange;
-
-        while (tideLeft > maxTide) // hoo boy
-        {
-            tideLeft -= maxTide;
-            tideCombatState.MaxTide += 1;
-            await PercyJacksonHooks.OnMaxTideChanged(player.Creature.CombatState, new ThrowingPlayerChoiceContext(),
-                player, true);
-            maxTide = tideCombatState.MaxTide;
-        }
-
-        tideCombatState.CurrentTide = tideLeft;
     }
 }

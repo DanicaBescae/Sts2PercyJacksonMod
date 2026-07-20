@@ -21,9 +21,9 @@ public class IncomingWave: PercyJacksonCard, ITranscendenceCard
     {
         WithTide(1, 1);
         WithVar("Mult", 2);
-        WithCalculatedDamage(1,
-            (c, _) => TideManager.GetNewTide(c.Owner, c.DynamicVars["Tide"].IntValue, out var _) *
-                      c.DynamicVars["Mult"].BaseValue);
+        WithCalculatedDamage(0,
+            (c, _) => (c.Owner.PlayerCombatState.Tide().MaxTide + c.DynamicVars["Tide"].IntValue) *
+                      c.DynamicVars["Mult"].IntValue);
     }
 
     protected override async Task OnPlay(
@@ -32,7 +32,7 @@ public class IncomingWave: PercyJacksonCard, ITranscendenceCard
     {
         await CommonActions.CardAttack(this, play.Target, calculatedDamage: DynamicVars.CalculatedDamage,
             vfx: "vfx/vfx_attack_blunt", tmpSfx: "blunt_attack.mp3").Execute(choiceContext);
-        await TideManager.UpdateTide(Owner, DynamicVars["Tide"].IntValue);
+        await TideManager.UpdateMaxTide(Owner, DynamicVars["Tide"].IntValue);
     }
     
     public CardModel GetTranscendenceTransformedCard()

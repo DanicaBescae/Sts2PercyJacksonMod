@@ -45,7 +45,7 @@ public static class PlayerCombatStateExtensions
                 field = Math.Max(0, field + tideChange);
                 MaxTideChanged?.Invoke(maxTide, field);
             }
-        } = 1;
+        } = 0;
         
         public int TempMaxTide         {
             get;

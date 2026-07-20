@@ -21,10 +21,16 @@ public abstract class PercyJacksonCard(int cost, CardType type, CardRarity rarit
     public static CardKeyword TideKeyword;
     
     [CustomEnum, KeywordProperties(AutoKeywordPosition.Before)]
+    public static CardKeyword FloatKeyword;
+    
+    [CustomEnum, KeywordProperties(AutoKeywordPosition.Before)]
     public static CardKeyword ComboStarter;
     
     [CustomEnum]
     public static CardKeyword ComboKeyword;
+    
+    [CustomEnum]
+    public static CardKeyword UnleashKeyword;
 
     private int ComboNeeded { get; set; }
     private bool NeedComboToPlay { get; set; }

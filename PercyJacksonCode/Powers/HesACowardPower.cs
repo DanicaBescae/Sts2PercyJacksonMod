@@ -8,9 +8,9 @@ using PercyJackson.PercyJacksonCode.Powers;
 
 namespace PercyJackson.PercyJacksonCode.Powers;
 
-public class DoubledEdgedSwordPower() : TemporaryStrengthPower, ICustomPower
+public class HesACowardPower() : TemporaryStrengthPower, ICustomPower
 {
-    public override AbstractModel OriginModel => ModelDb.Card<DoubleEdgedSword>();
+    public override AbstractModel OriginModel => ModelDb.Card<HesACoward>();
     
     public string CustomPackedIconPath => "shackle.png".PowerImagePath();
     public string CustomBigIconPath => "shackle.png".BigPowerImagePath();

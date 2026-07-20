@@ -13,7 +13,7 @@ public class Liquefy: PercyJacksonCard
 {
     public Liquefy() : base(2, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
     {
-        WithDamage(14, 4);
+        WithDamage(15, 20);
         WithCards(1);
         WithTip(typeof(Water));
     }
@@ -22,7 +22,7 @@ public class Liquefy: PercyJacksonCard
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await CommonActions.CardAttack(this, play.Target, DynamicVars.Damage.BaseValue, ValueProp.Move).Execute(choiceContext);
+        await CommonActions.CardAttack(this, play).Execute(choiceContext);
         await CreatureCmd.TriggerAnim(Owner.Creature, "Cast", Owner.Character.CastAnimDelay);
         for (var i = 0; i < DynamicVars.Cards.IntValue; i++) {
             var pile = PileType.Hand.GetPile(Owner);

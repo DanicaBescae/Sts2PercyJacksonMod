@@ -1,8 +1,12 @@
 {
-  "PERCYJACKSON-TIDEKEYWORD.description": "At the end of your turn, gain [gold]Vigor[/gold] equal to Tide. When the Tide goes over its maximum, raise the maximum Tide by 1.",
+  "PERCYJACKSON-TIDEKEYWORD.description": "At the end of your turn, gain [gold]Vigor[/gold] equal to Tide, up to its maximum. The Tide rises by 1 at the start of each turn.",
   "PERCYJACKSON-TIDEKEYWORD.title": "Tide",
   "PERCYJACKSON-COMBOSTARTER.description": "Must be played in order to start a Combo.",
   "PERCYJACKSON-COMBOSTARTER.title": "Combo Starter",
   "PERCYJACKSON-COMBOKEYWORD.description": "Combo count increases with each consecutive attack or Combo card played this turn.\n\nEvery 3rd Combo card has 25% extra damage or block.",
-  "PERCYJACKSON-COMBOKEYWORD.title": "Combo"
+  "PERCYJACKSON-COMBOKEYWORD.title": "Combo",
+  "PERCYJACKSON-FLOATKEYWORD.description": "When a Floating card enters your Hand, it gains [gold]Retain[/gold] for one turn, then loses Floating.",
+  "PERCYJACKSON-FLOATKEYWORD.title": "Floating",
+  "PERCYJACKSON-UNLEASHKEYWORD.description": "Spend Tide to deal damage to ALL enemies multiple times.",
+  "PERCYJACKSON-UNLEASHKEYWORD.title": "Unleash"
 }

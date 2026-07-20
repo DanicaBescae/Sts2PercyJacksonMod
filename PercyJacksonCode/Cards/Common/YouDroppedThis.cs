@@ -10,17 +10,17 @@ namespace PercyJackson.PercyJacksonCode.Cards.Common;
 public class YouDroppedThis : PercyJacksonCard
 {
     public YouDroppedThis() : base(1, CardType.Skill,
-        CardRarity.Common, TargetType.AnyEnemy)
+        CardRarity.Common, TargetType.Self)
     {
-        WithBlock(5);
-        WithCards(1, 1);
+        WithBlock(8,3);
+        WithCards(1);
     }
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await CommonActions.CardAttack(this, play).Execute(choiceContext);
+        await CommonActions.CardBlock(this, play);
         var prefs = new CardSelectorPrefs(SelectionScreenPrompt, DynamicVars.Cards.IntValue);
         var discardedCards =
             (await CardSelectCmd.FromCombatPile(choiceContext, PileType.Discard.GetPile(Owner), Owner, prefs)).ToList();

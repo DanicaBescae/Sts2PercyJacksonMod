@@ -8,7 +8,7 @@ namespace PercyJackson.PercyJacksonCode.Powers;
 
 public class DisarmPower: TemporaryStrengthPower, ICustomPower
 {
-    public override AbstractModel OriginModel => ModelDb.Card<Disarm>();
+    public override AbstractModel OriginModel => ModelDb.Card<Feint>();
     
     public string CustomPackedIconPath => "shackle.png".PowerImagePath();
     public string CustomBigIconPath => "shackle.png".BigPowerImagePath();

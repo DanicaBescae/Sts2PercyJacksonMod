@@ -12,7 +12,7 @@ public class Backswing : PercyJacksonCard
     public Backswing() : base(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
     {
         WithDamage(9, 3);
-        WithCombo(2);
+        WithCombo(1);
         WithCards(1);
     }
 
@@ -22,7 +22,8 @@ public class Backswing : PercyJacksonCard
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await CommonActions.CardAttack(this, play.Target, vfx: "vfx/vfx_attack_blunt", tmpSfx: "blunt_attack.mp3").Execute(choiceContext);
+        await CommonActions.CardAttack(this, play, vfx: "vfx/vfx_attack_blunt", tmpSfx: "blunt_attack.mp3")
+            .Execute(choiceContext);
         if (IsComboComplete(this))
         {
             var cardsToDraw = DynamicVars.Cards.IntValue * Owner.PlayerCombatState.Combo().CurrentComboCount;

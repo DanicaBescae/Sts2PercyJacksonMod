@@ -5,21 +5,21 @@
   "PERCYJACKSON-DEFEND_PERCY.description": "Gain {Block:diff()} [gold]Block[/gold].",
   "PERCYJACKSON-DEFEND_PERCY.title": "Defend",
   
-  "PERCYJACKSON-DISARM.description": "Gain {Block:diff()} [gold]Block[/gold].\nEnemy loses {StrengthLoss:diff()} [gold]Strength[/gold] this turn.",
-  "PERCYJACKSON-DISARM.title": "Disarm",
+  "PERCYJACKSON-FEINT.description": "Gain {Block:diff()} [gold]Block[/gold].\nApply {WoundedPower:diff()} [gold]Wounded[/gold].",
+  "PERCYJACKSON-FEINT.title": "Feint",
   
   "PERCYJACKSON-BACKSWING.description": "Deal {Damage:diff()} damage.\n[gold]Combo[/gold] {ComboX:diff()}: Draw {Cards:diff()} card{Cards:plural:|s} for each previous card in this [gold]Combo[/gold].",
   "PERCYJACKSON-BACKSWING.title": "Backswing",
   
-  "PERCYJACKSON-NOBODY_TOUCH_HER.description": "Deal {Damage:diff()} damage to a random enemy {HitCount:diff()} time{HitCount:plural:|s}. Raise the [gold]Tide[/gold] by {HitCount:diff()}.",
-  "PERCYJACKSON-NOBODY_TOUCH_HER.title": "Nobody Touch Her!",
+  "PERCYJACKSON-RAINBOW_HORSIES.description": "Deal {Damage:diff()} damage to a random enemy {HitCount:diff()} time{HitCount:plural:|s}.\nRaise the [gold]Tide[/gold] by {Tide:diff()}.",
+  "PERCYJACKSON-RAINBOW_HORSIES.title": "Rainbow Horsies",
   
   "PERCYJACKSON-QUICK_PARRY.description": "Gain {Block:diff()} [gold]Block[/gold].\n[gold]Combo[/gold] {ComboX:diff()}: Gain {Block:diff()} [gold]Block[/gold] again.",
   "PERCYJACKSON-QUICK_PARRY.title": "Quick Parry",
   
   "PERCYJACKSON-UNEXPECTED_STRATEGY.description": "Choose {Cards:diff()} card{Cards:plural:|s} in your [gold]Hand[/gold] that is not already a [gold]Combo[/gold] card to gain [gold]Combo Starter[/gold].",
   "PERCYJACKSON-UNEXPECTED_STRATEGY.title": "Unexpected Strategy",
-  "PERCYJACKSON-UNEXPECTED_STRATEGY.selectionPrompt": "Choose a card to gain Combo Starter.",
+  "PERCYJACKSON-UNEXPECTED_STRATEGY.selectionScreenPrompt": "Choose a card to gain Combo Starter.",
   
   "PERCYJACKSON-PEN_CAP.description": "Deal {Damage:diff()} damage.\nAfter playing {Cards:diff()} Attacks, return this card to your [gold]Hand[/gold].",
   "PERCYJACKSON-PEN_CAP.title": "Pen Cap",
@@ -30,13 +30,13 @@
   "PERCYJACKSON-NO_SWEAT.description": "For every 4 cards you play in a [gold]Combo[/gold], gain {Energy:energyIcons()}.",
   "PERCYJACKSON-NO_SWEAT.title": "No Sweat",
   
-  "PERCYJACKSON-INCOMING_WAVE.description": "Raise the [gold]Tide[/gold] by {Tide:diff()}.\nDeal damage equal to {Mult:plural:|{Mult:diff()} x }the new [gold]Tide[/gold].{InCombat:\n(Deals {CalculatedDamage:diff()} damage)}",
+  "PERCYJACKSON-INCOMING_WAVE.description": "Raise the maximum [gold]Tide[/gold] by {Tide:diff()}.\nDeal damage equal to {Mult:plural:|{Mult:diff()} x }the maximum [gold]Tide[/gold].{InCombat:\n(Deals {CalculatedDamage:diff()} damage)}",
   "PERCYJACKSON-INCOMING_WAVE.title": "Incoming Wave",
   
-  "PERCYJACKSON-RIDE_THE_WAVE.description": "Raise the [gold]Tide[/gold] by {Tide:diff()}.\nDraw {Cards:diff()} card{Cards:plural:|s}.\nNext turn, draw {Cards:diff()} card{Cards:plural:|s}.",
+  "PERCYJACKSON-RIDE_THE_WAVE.description": "Raise the maximum [gold]Tide[/gold] by {Tide:diff()}.\nDraw {ThisTurnCards:diff()} card{ThisTurnCards:plural:|s}.\nNext turn, draw {NextTurnCards:diff()} card{NextTurnCards:plural:|s}.",
   "PERCYJACKSON-RIDE_THE_WAVE.title": "Ride The Wave",
   
-  "PERCYJACKSON-ST_LOUIS_ARCH.description": "Raise the maximum [gold]Tide[/gold] by {Tide:diff()}.\nGain {Block:diff()} [gold]Block[/gold].",
+  "PERCYJACKSON-ST_LOUIS_ARCH.description": "Gain {Block:diff()} [gold]Block[/gold].\n[gold]Unleash[/gold] {Unleash:diff()}.",
   "PERCYJACKSON-ST_LOUIS_ARCH.title": "St Louis' Arch",
   
   "PERCYJACKSON-SURFACE_TENSION.description": "At the start of your turn, raise the [gold]Tide[/gold] by {Tide:diff()}.",
@@ -64,12 +64,12 @@
   "PERCYJACKSON-GETTING_SERIOUS.description": "Convert {IfUpgraded:hide:|half of }your [gold]Vigor[/gold] into [gold]Strength[/gold].",
   "PERCYJACKSON-GETTING_SERIOUS.title": "Getting Serious",
   
-  "PERCYJACKSON-WIND_UP.description": "Apply {VulnerablePower:diff()} [gold]Vulnerable[/gold].\nGain {VigorPower:diff()} [gold]Vigor[/gold].",
-  "PERCYJACKSON-WIND_UP.title": "Wind Up",
+  "PERCYJACKSON-WARM_UP.description": "Deal {Damage:diff()} damage.\nGain {DexterityPower:diff()} [gold]Dexterity[/gold] this turn.",
+  "PERCYJACKSON-WARM_UP.title": "Warm Up",
   
   "PERCYJACKSON-FREE_THE_AQUARIUM.description": "Choose {Cards:diff()} card{Cards:plural:|s} in your [gold]Hand[/gold] that you can't play.\nIf the card was an Attack or Skill, add a copy into your [gold]Draw Pile[/gold] that costs {energyPrefix:energyIcons(0)} until played{IfUpgraded:hide: and [gold]Exhaust[/gold] this}.",
   "PERCYJACKSON-FREE_THE_AQUARIUM.title": "Free The Aquarium",
-  "PERCYJACKSON-FREE_THE_AQUARIUM.selectionPrompt": "Choose {Amount:plural:a card|[blue]{Amount}[/blue] cards} to copy.",
+  "PERCYJACKSON-FREE_THE_AQUARIUM.selectionScreenPrompt": "Choose {Amount:plural:a card|[blue]{Amount}[/blue] cards} to copy.",
   
   "PERCYJACKSON-WAVE_PUNCH.description": "Deal {Damage:diff()} damage.\nDeals {TideDamage:diff()} additional damage for all [gold]Tide[/gold] gained this combat.",
   "PERCYJACKSON-WAVE_PUNCH.title": "Wave Punch",
@@ -92,8 +92,8 @@
   "PERCYJACKSON-IMMERSION.description": "Add a [gold]Water[/gold] to all [gold]Combat Piles[/gold].\nActivate all [gold]Water[/gold] in your [gold]Hand[/gold].\nGain {Energy:energyIcons()}.",
   "PERCYJACKSON-IMMERSION.title": "Immersion",
   
-  "PERCYJACKSON-FEINT.description": "Deal {Damage:diff()} damage.\nThe next card in this [gold]Combo[/gold] costs {energyPrefix:energyIcons(0)}.",
-  "PERCYJACKSON-FEINT.title": "Feint",
+  "PERCYJACKSON-LUNGE.description": "Deal {Damage:diff()} damage.\nThe next card in this [gold]Combo[/gold] costs {energyPrefix:energyIcons(0)}.",
+  "PERCYJACKSON-LUNGE.title": "Lunge",
   
   "PERCYJACKSON-GREEK_STYLE_IMPROV.description": "Next turn, all cards are [gold]Combo[/gold] cards and ignore [gold]Combo[/gold] count restrictions.",
   "PERCYJACKSON-GREEK_STYLE_IMPROV.title": "Greek-Style Improv",
@@ -119,22 +119,23 @@
   "PERCYJACKSON-WOLF_STARE.description": "Enemy loses {BuffAndRemove:diff()} [gold]Strength[/gold].\nGain {BuffAndRemove:diff()} [gold]Strength[/gold].",
   "PERCYJACKSON-WOLF_STARE.title": "Wolf Stare",
   
-  "PERCYJACKSON-DOUBLE_EDGED_SWORD.description": "You and the enemy gain {StrengthPower:diff()} [gold]Strength[/gold] this turn.\nDeal {Damage:diff()} damage {HitCount:diff()} time{HitCount:plural:|s}.",
-  "PERCYJACKSON-DOUBLE_EDGED_SWORD.title": "Double-Edged Sword",
+  "PERCYJACKSON-HES_A_COWARD.description": "You and the enemy gain {StrengthPower:diff()} [gold]Strength[/gold] this turn.\nDeal {Damage:diff()} damage {HitCount:diff()} time{HitCount:plural:|s}.",
+  "PERCYJACKSON-HES_A_COWARD.title": "He's A Coward",
   
   "PERCYJACKSON-LIQUEFY.description": "Deal {Damage:diff()} damage.\nTransform a random card in your [gold]Hand[/gold] into [gold]Water[/gold].",
   "PERCYJACKSON-LIQUEFY.title": "Liquefy",
   
-  "PERCYJACKSON-DEEP_CUTS.description": "Deal {Damage:diff()} damage. Apply {WoundedPower:diff()} [gold]Wounded[/gold].",
+  "PERCYJACKSON-DEEP_CUTS.description": "Apply {WoundedPower:diff()} [gold]Wounded[/gold].",
   "PERCYJACKSON-DEEP_CUTS.title": "Deep Cuts",
   
-  "PERCYJACKSON-BEHIND_YOU.description": "Apply {VulnerablePower:diff()} [gold]Vulnerable[/gold] and {WeakPower:diff()} [gold]Weak[/gold].\nDeal {Damage:diff()} damage.",
-  "PERCYJACKSON-BEHIND_YOU.title": "Behind You",
+  "PERCYJACKSON-RESURFACE.description": "Deal {Damage:diff()} damage.\nMove {Cards:diff()} card{Cards:plural:|s} in your [gold]Draw Pile[/gold] to the top.",
+  "PERCYJACKSON-RESURFACE.title": "Resurface",
+  "PERCYJACKSON-RESURFACE.selectionScreenPrompt": "Choose {Amount:plural:a card|[blue]{Amount}[/blue] cards} to place on top of your Draw Pile.",
   
   "PERCYJACKSON-TIDE_SWEPT.description": "Gain {Block:diff()} [gold]Block[/gold].\nAdd a [gold]Water[/gold] on top of your [gold]Draw Pile[/gold].",
   "PERCYJACKSON-TIDE_SWEPT.title": "Tide Swept",
   
-  "PERCYJACKSON-UNSEEN_STRIKE.description": "Deal {Damage:diff()} damage.\nAdd a copy of this card that costs an extra {IncreasedEnergy:energyIcons()} to your hand.",
+  "PERCYJACKSON-UNSEEN_STRIKE.description": "Deal {Damage:diff()} damage.\nIncrease the cost of this card by {IncreasedEnergy:energyIcons()}.\nReturn this card to your [gold]Hand[/gold].",
   "PERCYJACKSON-UNSEEN_STRIKE.title": "Unseen Strike",
   
   "PERCYJACKSON-SWORD_SHARPENING.description": "All attacks this turn deal {SharpeningAmount:diff()} more damage.\nPermanently increase this damage by {Increase:diff()}.",
@@ -224,8 +225,8 @@
   "PERCYJACKSON-HYDROGENESIS.description": "At the start of your turn, add {Stacks:diff()} [gold]Water[/gold] into your [gold]Draw Pile[/gold].",
   "PERCYJACKSON-HYDROGENESIS.title": "Hydrogenesis",
 
-  "PERCYJACKSON-FLOOD.description": "Deal {Damage:diff()} damage.\nAdd {Cards:diff()} [gold]Water[/gold] to your [gold]Hand[/gold].",
-  "PERCYJACKSON-FLOOD.title": "Flood",
+  "PERCYJACKSON-LORD_OF_THE_BATHROOM.description": "Deal {Damage:diff()} damage.\n[gold]Unleash[/gold] {Unleash:diff()}.\nAdd {Cards:diff()} [gold]Water[/gold] to your [gold]Hand[/gold].",
+  "PERCYJACKSON-LORD_OF_THE_BATHROOM.title": "Lord of the Bathroom",
 
   "PERCYJACKSON-REINVIGORATION.description": "Whenever you activate [gold]Water[/gold], gain {StrengthPower:diff()} [gold]Strength[/gold].",
   "PERCYJACKSON-REINVIGORATION.title": "Reinvigoration",
@@ -236,9 +237,8 @@
   "PERCYJACKSON-TSUNAMI.description": "Exhaust ALL [gold]Unplayable[/gold] cards.\nDeal {Damage:diff()} damage for each [gold]Unplayable[/gold] card in your [gold]Exhaust Pile[/gold].{InCombat:\n(Hits {HitCount:diff()} time{HitCount:plural:|s})}",
   "PERCYJACKSON-TSUNAMI.title": "Tsunami",
 
-  "PERCYJACKSON-PRECAUTION.description": "Gain {Block:diff()} [gold]Block[/gold].\nReturn a card from your [gold]Hand[/gold] back to your [gold]Draw Pile[/gold].",
+  "PERCYJACKSON-PRECAUTION.description": "Gain {Block:diff()} [gold]Block[/gold].\nRaise the [gold]Tide[/gold] by {Tide:diff()}.",
   "PERCYJACKSON-PRECAUTION.title": "Precaution",
-  "PERCYJACKSON-PRECAUTION.selectionScreenPrompt": "Choose a card to return to your Draw Pile.",
 
   "PERCYJACKSON-WAVE_SHIELD.description": "Gain {Block:diff()} [gold]Block[/gold].\nApply [gold]Slow[/gold] to attackers this turn.",
   "PERCYJACKSON-WAVE_SHIELD.title": "Wave Shield",
@@ -252,7 +252,7 @@
   "PERCYJACKSON-SEEING_RED.description": "Deal {Damage:diff()} damage to ALL enemies {HitCount:diff()} time{HitCount:plural:|s}.",
   "PERCYJACKSON-SEEING_RED.title": "Seeing Red",
 
-  "PERCYJACKSON-HIGH_BUOYANCY.description": "Deal {Damage:diff()} damage.\nAdd [gold]Retain[/gold] to a card in your [gold]Hand[/gold].",
+  "PERCYJACKSON-HIGH_BUOYANCY.description": "Deal {Damage:diff()} damage.\nThe next card you play [gold]Floats[/gold].",
   "PERCYJACKSON-HIGH_BUOYANCY.title": "High Buoyancy",
 
   "PERCYJACKSON-HOLDING_THE_SKY.description": "Gain {CalculatedBlock:diff()} [gold]Block[/gold]. Gains {ExtraBlock:diff()} [gold]Block[/gold] for each card in your [gold]Draw Pile[/gold].",
@@ -271,5 +271,8 @@
   "PERCYJACKSON-FRENZY.title": "Frenzy",
 
   "PERCYJACKSON-TRUE_FINISHER.description": "Deal {Damage:diff()} damage.\nGain {Block:diff()} [gold]Block[/gold].\nCombo multipliers affect this card twice.",
-  "PERCYJACKSON-TRUE_FINISHER.title": "True Finisher"
+  "PERCYJACKSON-TRUE_FINISHER.title": "True Finisher",
+
+  "PERCYJACKSON-POOL_DAY.description": "Gain {Block:diff()} [gold]Block[/gold].\nFloat {Cards:diff()} card{Cards:plural:|s} in your [gold]Draw Pile[/gold].",
+  "PERCYJACKSON-POOL_DAY.title": "Pool Day"
 }

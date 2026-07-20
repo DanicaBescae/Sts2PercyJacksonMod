@@ -1,6 +1,8 @@
 ﻿using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.Runs;
 using PercyJackson.PercyJacksonCode.Cards;
 using PercyJackson.PercyJacksonCode.Powers;
 
@@ -14,6 +16,7 @@ public class SonOfNeptune : PercyJacksonCard
         WithVar("Mult", 2);
         WithCalculatedVar("Decrease", 0, (c, _) => Math.Max(0, c.DynamicVars["Mult"].IntValue - 1));
         WithKeyword(CardKeyword.Innate, UpgradeType.Add);
+        WithTip(typeof(ConfusedPower));
     }
 
     protected override async Task OnPlay(

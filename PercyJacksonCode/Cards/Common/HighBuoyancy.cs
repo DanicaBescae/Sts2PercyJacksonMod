@@ -5,6 +5,7 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using PercyJackson.PercyJacksonCode.Cards;
+using PercyJackson.PercyJacksonCode.Powers;
 
 namespace PercyJackson.PercyJacksonCode.Cards.Common;
 
@@ -13,8 +14,8 @@ public class HighBuoyancy : PercyJacksonCard
     public HighBuoyancy() : base(1, CardType.Attack,
         CardRarity.Common, TargetType.AnyEnemy)
     {
-        WithDamage(7, 10);
-        WithKeyword(CardKeyword.Retain);
+        WithDamage(7, 3);
+        WithTip(FloatKeyword);
     }
 
     protected override async Task OnPlay(
@@ -22,10 +23,6 @@ public class HighBuoyancy : PercyJacksonCard
         CardPlay play)
     {
         await CommonActions.CardAttack(this, play).Execute(choiceContext);
-        var prefs = new CardSelectorPrefs(SelectionScreenPrompt, 1);
-        var card = (await CardSelectCmd.FromHand(choiceContext, Owner, prefs, c => !c.Keywords.Contains(CardKeyword.Retain), this)).FirstOrDefault();
-        if (card == null)
-            return;
-        CardCmd.ApplyKeyword(card, CardKeyword.Retain);
+        await PowerCmd.Apply<NextCardFloatsPower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
     }
 }

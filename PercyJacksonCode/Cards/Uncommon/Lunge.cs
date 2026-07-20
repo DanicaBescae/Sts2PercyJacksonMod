@@ -6,9 +6,9 @@ using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace PercyJackson.PercyJacksonCode.Cards.Uncommon;
 
-public class Feint: PercyJacksonCard
+public class Lunge: PercyJacksonCard
 {
-    public Feint() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+    public Lunge() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
         WithComboStarter();
         WithDamage(10, 3);

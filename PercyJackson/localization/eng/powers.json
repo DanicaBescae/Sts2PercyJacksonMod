@@ -113,5 +113,9 @@
 
   "PERCYJACKSON-WAVE_SHIELD_SLOW_POWER.description": "At the start of this creature's next turn, loses [gold]Slow[/gold].",
   "PERCYJACKSON-WAVE_SHIELD_SLOW_POWER.smartDescription": "At the start of this creature's next turn, loses [gold]Slow[/gold].",
-  "PERCYJACKSON-WAVE_SHIELD_SLOW_POWER.title": "Temporary Slow"
+  "PERCYJACKSON-WAVE_SHIELD_SLOW_POWER.title": "Temporary Slow",
+
+  "PERCYJACKSON-NEXT_CARD_FLOATS_POWER.description": "The next card you play this turn [gold]Floats[/gold].",
+  "PERCYJACKSON-NEXT_CARD_FLOATS_POWER.smartDescription": "The next [blue]{Amount}[/blue] card{Amount:plural:|s} you play this turn Float{Amount:plural:s|}.",
+  "PERCYJACKSON-NEXT_CARD_FLOATS_POWER.title": "Next Card Floats"
 }

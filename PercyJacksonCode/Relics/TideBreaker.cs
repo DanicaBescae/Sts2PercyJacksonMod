@@ -18,7 +18,7 @@ public class TideBreaker() : PercyJacksonRelic
     public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
     {
         if (player != Owner || Owner.PlayerCombatState.TurnNumber > 1) return;
-        TideManager.UpdateMaxTide(player, 3);
-        await TideManager.UpdateTide(player, 3);
+        await TideManager.UpdateMaxTide(player, 4);
+        await TideManager.UpdateTide(player, 4);
     }
 }

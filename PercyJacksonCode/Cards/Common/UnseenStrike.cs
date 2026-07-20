@@ -10,14 +10,22 @@ public class UnseenStrike: PercyJacksonCard
     public UnseenStrike() : base(0, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
     {
         WithDamage(6, 2);
+        WithVar("IncreasedEnergy", 1);
         WithTags(CardTag.Strike);
     }
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CommonActions.CardAttack(this, cardPlay).Execute(choiceContext);
-        var clone = CreateClone();
-        clone.EnergyCost.SetThisCombat(EnergyCost.GetAmountToSpend() + DynamicVars["IncreasedEnergy"].IntValue);
-        await CardPileCmd.AddGeneratedCardToCombat(clone, PileType.Hand, Owner);
+        EnergyCost.SetThisCombat(EnergyCost.GetAmountToSpend() + DynamicVars["IncreasedEnergy"].IntValue);
+        await Cmd.Wait(0.25f);
+    }
+    
+    protected override CardLocation GetResultLocationForCardPlay()
+    {
+        var locationForCardPlay = base.GetResultLocationForCardPlay();
+        if (locationForCardPlay.pileType == PileType.Discard)
+            locationForCardPlay.pileType = PileType.Hand;
+        return locationForCardPlay;
     }
 }

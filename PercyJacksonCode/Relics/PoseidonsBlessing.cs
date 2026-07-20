@@ -16,11 +16,10 @@ public class PoseidonsBlessing() : PercyJacksonRelic
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromKeyword(PercyJacksonCard.TideKeyword)];
 
-    public override Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
+    public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
     {
-        if (player != Owner || Owner.PlayerCombatState.TurnNumber > 1) return Task.CompletedTask;
-        TideManager.UpdateMaxTide(player, 3);
-        return Task.CompletedTask;
+        if (player != Owner || Owner.PlayerCombatState.TurnNumber > 1) return;
+        await TideManager.UpdateMaxTide(player, 2);
     }
     
     public override RelicModel GetUpgradeReplacement()

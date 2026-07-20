@@ -65,8 +65,8 @@ public class ComboManager(): CustomSingletonModel(HookType.Combat)
         if (pile == null || pile.Type == PileType.Play) return 1M;
         return combo.CurrentComboCount > 0 && WillIncreaseCombo(cardSource)
             ? (cardSource is TrueFinisher
-                ? CurrentComboMult(_cardToIncrease.Owner, 2, true)
-                : CurrentComboMult(_cardToIncrease.Owner))
+                ? CurrentComboMult(cardSource.Owner, 2, true)
+                : CurrentComboMult(cardSource.Owner))
             : 1M;
     }
 
@@ -97,8 +97,8 @@ public class ComboManager(): CustomSingletonModel(HookType.Combat)
         if (pile == null || pile.Type == PileType.Play) return 1M;
         return combo.CurrentComboCount > 0 && WillIncreaseCombo(cardSource)
             ? (cardSource is TrueFinisher
-                ? CurrentComboMult(_cardToIncrease.Owner, 2, true)
-                : CurrentComboMult(_cardToIncrease.Owner))
+                ? CurrentComboMult(cardSource.Owner, 2, true)
+                : CurrentComboMult(cardSource.Owner))
             : 1M;
     }
 

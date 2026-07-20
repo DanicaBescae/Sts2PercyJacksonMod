@@ -7,14 +7,13 @@ using PercyJackson.PercyJacksonCode.Powers;
 
 namespace PercyJackson.PercyJacksonCode.Cards.Basic;
 
-public class Disarm : PercyJacksonCard
+public class Feint : PercyJacksonCard
 {
-    public Disarm() : base(1, CardType.Skill, CardRarity.Basic, TargetType.AnyEnemy)
+    public Feint() : base(1, CardType.Skill, CardRarity.Basic, TargetType.AnyEnemy)
     {
-        WithBlock(6, 2);
-        WithVar("StrengthLoss", 1, 1);
+        WithBlock(3, 2);
+        WithPower<WoundedPower>(1, 1);
         WithComboStarter();
-        WithTip(typeof(StrengthPower));
     }
 
     protected override async Task OnPlay(
@@ -22,7 +21,7 @@ public class Disarm : PercyJacksonCard
         CardPlay play)
     {
         await CommonActions.CardBlock(this, play);
-        await PowerCmd.Apply<DisarmPower>(choiceContext, play.Target, DynamicVars["StrengthLoss"].BaseValue,
+        await PowerCmd.Apply<WoundedPower>(choiceContext, play.Target, DynamicVars["WoundedPower"].BaseValue,
                 Owner.Creature, this);
     }
 }

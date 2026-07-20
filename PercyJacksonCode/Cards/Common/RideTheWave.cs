@@ -13,8 +13,9 @@ public class RideTheWave: PercyJacksonCard
 {
     public RideTheWave() : base(1, CardType.Skill, CardRarity.Common, TargetType.Self)
     {
-        WithTide(4, 2);
-        WithCards(1);
+        WithTide(3);
+        WithVar("ThisTurnCards", 1);
+        WithVar("NextTurnCards", 1, 1);
     }
 
     protected override async Task OnPlay(
@@ -22,8 +23,9 @@ public class RideTheWave: PercyJacksonCard
         CardPlay play)
     {
         await TideManager.UpdateTide(Owner, DynamicVars["Tide"].IntValue);
-        await CommonActions.Draw(this, choiceContext);
-        await PowerCmd.Apply<DrawCardsNextTurnPower>(choiceContext, Owner.Creature, DynamicVars.Cards.BaseValue,
+        await CardPileCmd.Draw(choiceContext, DynamicVars["ThisTurnCards"].BaseValue, Owner);
+        await PowerCmd.Apply<DrawCardsNextTurnPower>(choiceContext, Owner.Creature,
+            DynamicVars["NextTurnCards"].IntValue,
             Owner.Creature, this);
     }
 }
