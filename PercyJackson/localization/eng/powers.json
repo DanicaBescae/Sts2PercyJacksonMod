@@ -11,12 +11,12 @@
   "PERCYJACKSON-WATER_WALKING_POWER.smartDescription": "Whenever you play a card this turn, gain [blue]{Amount}[/blue] [gold]Tide[/gold].",
   "PERCYJACKSON-WATER_WALKING_POWER.title": "Walking on Water",
   
-  "PERCYJACKSON-BUBBLE_POWER.description": "Whenever the [gold]Tide[/gold] goes over its maximum, gain [gold]Block[/gold].",
-  "PERCYJACKSON-BUBBLE_POWER.smartDescription": "Whenever the [gold]Tide[/gold] goes over its maximum, gain [blue]{Amount}[/blue] [gold]Block[/gold].",
+  "PERCYJACKSON-BUBBLE_POWER.description": "Whenever you raise the maximum [gold]Tide[/gold] gain [gold]Block[/gold].",
+  "PERCYJACKSON-BUBBLE_POWER.smartDescription": "Whenever you raise the maximum [gold]Tide[/gold], gain [blue]{Amount}[/blue] [gold]Block[/gold].",
   "PERCYJACKSON-BUBBLE_POWER.title": "Bubbled",
   
-  "PERCYJACKSON-UNWAVERING_POWER.description": "The first few times you consume [gold]Vigor[/gold] each turn, reapply the lost [gold]Vigor[/gold].",
-  "PERCYJACKSON-UNWAVERING_POWER.smartDescription": "The first [blue]{Amount}[/blue] time{Amount:plural:|s} you consume [gold]Vigor[/gold] each turn, reapply the lost [gold]Vigor[/gold].",
+  "PERCYJACKSON-UNWAVERING_POWER.description": "Prevent the first time you would lose [gold]Vigor[/gold] each turn.",
+  "PERCYJACKSON-UNWAVERING_POWER.smartDescription": "Prevent the first [blue]{Amount}[/blue] time{Amount:plural:|s} you would lose [gold]Vigor[/gold] each turn.",
   "PERCYJACKSON-UNWAVERING_POWER.title": "Unwavering",
   
   "PERCYJACKSON-GREEK_STYLE_IMPROV_POWER.description": "For the next few turns, all cards are [gold]Combo[/gold] cards and ignore [gold]Combo[/gold] count restrictions.",
@@ -27,16 +27,12 @@
   "PERCYJACKSON-IMPROVISING_POWER.smartDescription": "This turn, all cards are [gold]Combo[/gold] cards and ignore [gold]Combo[/gold] count restrictions.",
   "PERCYJACKSON-IMPROVISING_POWER.title": "Improvising",
   
-  "PERCYJACKSON-ACHILLES_HEEL_POWER.description": "Gain [gold]Energy[/gold] and clear all stackable debuffs at the start of your turn.\nYou take double attack damage.",
-  "PERCYJACKSON-ACHILLES_HEEL_POWER.smartDescription": "Gain {Amount:energyIcons()} and clear all stackable debuffs at the start of your turn.\nYou take double attack damage.",
+  "PERCYJACKSON-ACHILLES_HEEL_POWER.description": "Gain [gold]Energy[/gold] and clear all stackable debuffs at the start of your turn.\nYou take 50% extra attack damage.",
+  "PERCYJACKSON-ACHILLES_HEEL_POWER.smartDescription": "Gain {Amount:energyIcons()} and clear all stackable debuffs at the start of your turn.\nYou take 50% extra attack damage.",
   "PERCYJACKSON-ACHILLES_HEEL_POWER.title": "Achilles' Heel",
   
-  "PERCYJACKSON-TORMENTED_POWER.description": "Tormented creatures take damage proportional to the sum of their debuffs at the start of their turn.",
-  "PERCYJACKSON-TORMENTED_POWER.smartDescription": "Takes damage equal to {Amount:plural:|[blue]{Amount}[/blue] x }the sum of their debuffs at the start of their turn.",
-  "PERCYJACKSON-TORMENTED_POWER.title": "Tormented",
-  
-  "PERCYJACKSON-GUILTY_POWER.description": "Shuffle a copy of [gold]Guilty[/gold] into your [gold]Draw Pile[/gold] whenever a creature that you are tormenting suffers from their torment.",
-  "PERCYJACKSON-GUILTY_POWER.smartDescription": "Shuffle a copy of [gold]Guilty[/gold] into your [gold]Draw Pile[/gold] whenever a creature that you are tormenting suffers from their torment.",
+  "PERCYJACKSON-GUILTY_POWER.description": "At the start of your turn, a random enemy loses 5% of their current HP and you shuffle a copy of [gold]Guilty[/gold] into your [gold]Draw Pile[/gold].",
+  "PERCYJACKSON-GUILTY_POWER.smartDescription": "At the start of your turn, [blue]{Amount}[/blue] random enem{Amount:plural:y|ies} lose{Amount:plural:s|} 5% of their current HP and you shuffle [blue]{Amount}[/blue] cop{Amount:plural:y|ies} of [gold]Guilty[/gold] into your [gold]Draw Pile[/gold].",
   "PERCYJACKSON-GUILTY_POWER.title": "Guilty",
   
   "PERCYJACKSON-WOUNDED_POWER.description": "Wounded creatures lose HP and increase Wounded by 1 when taking unblocked attack damage. Each turn, Wounded is halved.",
@@ -59,9 +55,9 @@
   "PERCYJACKSON-PERMANENT_SCARRING_POWER.smartDescription": "[gold]Wounded[/gold] enemies take damage equal to their [gold]Wounded[/gold] {Amount:plural:|[blue]{Amount}[/blue] times }at the start of the turn.",
   "PERCYJACKSON-PERMANENT_SCARRING_POWER.title": "Permanent Scarring",
 
-  "PERCYJACKSON-LET_IT_BE_POWER.description": "Whenever you draw an [gold]Unplayable[/gold] card, draw a card.",
-  "PERCYJACKSON-LET_IT_BE_POWER.smartDescription": "Whenever you draw an [gold]Unplayable[/gold] card, draw {Amount:plural:a|[blue]{Amount}[/blue]} card{Amount:plural:|s}.",
-  "PERCYJACKSON-LET_IT_BE_POWER.title": "Let It Be",
+  "PERCYJACKSON-FLOOD_POWER.description": "Whenever you draw an [gold]Unplayable[/gold] card, deal damage to ALL enemies.",
+  "PERCYJACKSON-FLOOD_POWER.smartDescription": "Whenever you draw an [gold]Unplayable[/gold] card, draw [blue]{Amount}[/blue] damage to ALL enemies.",
+  "PERCYJACKSON-FLOOD_POWER.title": "Flood",
 
   "PERCYJACKSON-TETANUS_POWER.description": "Every [blue]3[/blue] times you apply [gold]Wounded[/gold], apply an equal amount of [gold]Poison[/gold].",
   "PERCYJACKSON-TETANUS_POWER.smartDescription": "Every [blue]3[/blue] times you apply [gold]Wounded[/gold], apply an equal amount of [gold]Poison[/gold]{Amount:plural:| [blue]{Amount}[/blue] times}.",
@@ -71,9 +67,9 @@
   "PERCYJACKSON-HURRICANE_FORM_POWER.smartDescription": "Whenever you deal unblocked attack damage to an enemy, deal [blue]{Amount}[/blue] damage to a random enemy.",
   "PERCYJACKSON-HURRICANE_FORM_POWER.title": "Hurricane Form",
 
-  "PERCYJACKSON-TEAMWORK_POWER.description": "Whenever you end a [gold]Combo[/gold], draw cards proportional to the [gold]Combo[/gold] count.",
-  "PERCYJACKSON-TEAMWORK_POWER.smartDescription": "Whenever you end a [gold]Combo[/gold], draw {Amount:plural:a|[blue]{Amount}[/blue]} card{Amount:plural:|s} for each card in the [gold]Combo[/gold].",
-  "PERCYJACKSON-TEAMWORK_POWER.title": "Teamwork",
+  "PERCYJACKSON-RESOURCEFUL_POWER.description": "Whenever you end a [gold]Combo[/gold], draw cards proportional to the [gold]Combo[/gold] count.",
+  "PERCYJACKSON-RESOURCEFUL_POWER.smartDescription": "Whenever you end a [gold]Combo[/gold], draw {Amount:plural:a|[blue]{Amount}[/blue]} card{Amount:plural:|s} for each card in the [gold]Combo[/gold].",
+  "PERCYJACKSON-RESOURCEFUL_POWER.title": "Resourceful",
 
   "PERCYJACKSON-SON_OF_NEPTUNE_POWER.description": "All [gold]Tide[/gold] gain and maximum [gold]Tide[/gold] gain is increased. At the start of your turn, lower the maximum [gold]Tide[/gold].",
   "PERCYJACKSON-SON_OF_NEPTUNE_POWER.smartDescription": "All [gold]Tide[/gold] gain and maximum [gold]Tide[/gold] gain is multiplied by [blue]{Amount}[/blue]. At the start of your turn, lower the maximum [gold]Tide[/gold] by [blue]{Amount}[/blue].",
@@ -95,27 +91,31 @@
   "PERCYJACKSON-SURFACE_TENSION_POWER.smartDescription": "At the start of your turn, raise the [gold]Tide[/gold] by [blue]{Amount}[/blue].",
   "PERCYJACKSON-SURFACE_TENSION_POWER.title": "Surface Tension",
 
-  "PERCYJACKSON-SUPERIOR_SWIMMING_POWER.description": "Whenever you raise the maximum [gold]Tide[/gold], all enemies lose [gold]Strength[/gold].",
-  "PERCYJACKSON-SUPERIOR_SWIMMING_POWER.smartDescription": "Whenever you raise the maximum [gold]Tide[/gold], all enemies lose [blue]{Amount}[/blue] [gold]Strength[/gold].",
+  "PERCYJACKSON-SUPERIOR_SWIMMING_POWER.description": "Whenever you raise the [gold]Tide[/gold] or maximum [gold]Tide[/gold], a random card in your [gold]Draw Pile[/gold] [gold]Floats[/gold].",
+  "PERCYJACKSON-SUPERIOR_SWIMMING_POWER.smartDescription": "Whenever you raise the [gold]Tide[/gold] or maximum [gold]Tide[/gold], [blue]{Amount}[/blue] random card{Amount:plural:|s} in your [gold]Draw Pile[/gold] [gold]Float{Amount:plural:s|}[/gold].",
   "PERCYJACKSON-SUPERIOR_SWIMMING_POWER.title": "Superior Swimming",
 
-  "PERCYJACKSON-FEINT_POWER.description": "Your next cards in your [gold]Combo[/gold] cost {energyPrefix:energyIcons(0)}.",
-  "PERCYJACKSON-FEINT_POWER.smartDescription": "Your next [blue]{Amount}[/blue] card{Amount:plural:|s} in your [gold]Combo[/gold] cost {energyPrefix:energyIcons(0)}.",
-  "PERCYJACKSON-FEINT_POWER.title": "Feint",
+  "PERCYJACKSON-LUNGE_POWER.description": "Your next cards in your [gold]Combo[/gold] cost {energyPrefix:energyIcons(0)}.",
+  "PERCYJACKSON-LUNGE_POWER.smartDescription": "Your next [blue]{Amount}[/blue] card{Amount:plural:|s} in your [gold]Combo[/gold] cost {energyPrefix:energyIcons(0)}.",
+  "PERCYJACKSON-LUNGE_POWER.title": "Lunge",
 
-  "PERCYJACKSON-BLADE_TRICKS_POWER.description": "Every 2nd [gold]Combo[/gold] card you play gains [gold]Retain[/gold].",
-  "PERCYJACKSON-BLADE_TRICKS_POWER.smartDescription": "Every 2nd [gold]Combo[/gold] card you play gains [gold]Retain[/gold].",
+  "PERCYJACKSON-BLADE_TRICKS_POWER.description": "Every 2nd [gold]Combo[/gold] card you play [gold]Floats[/gold].",
+  "PERCYJACKSON-BLADE_TRICKS_POWER.smartDescription": "Every 2nd [gold]Combo[/gold] card you play [gold]Floats[/gold].",
   "PERCYJACKSON-BLADE_TRICKS_POWER.title": "Blade Tricks",
-
-  "PERCYJACKSON-WAVE_SHIELD_POWER.description": "Attackers gain [gold]Slow[/gold] for a turn.",
-  "PERCYJACKSON-WAVE_SHIELD_POWER.smartDescription": "Attackers gain [gold]Slow[/gold] for a turn.",
-  "PERCYJACKSON-WAVE_SHIELD_POWER.title": "Wave Shield",
-
-  "PERCYJACKSON-WAVE_SHIELD_SLOW_POWER.description": "At the start of this creature's next turn, loses [gold]Slow[/gold].",
-  "PERCYJACKSON-WAVE_SHIELD_SLOW_POWER.smartDescription": "At the start of this creature's next turn, loses [gold]Slow[/gold].",
-  "PERCYJACKSON-WAVE_SHIELD_SLOW_POWER.title": "Temporary Slow",
 
   "PERCYJACKSON-NEXT_CARD_FLOATS_POWER.description": "The next card you play this turn [gold]Floats[/gold].",
   "PERCYJACKSON-NEXT_CARD_FLOATS_POWER.smartDescription": "The next [blue]{Amount}[/blue] card{Amount:plural:|s} you play this turn Float{Amount:plural:s|}.",
-  "PERCYJACKSON-NEXT_CARD_FLOATS_POWER.title": "Next Card Floats"
+  "PERCYJACKSON-NEXT_CARD_FLOATS_POWER.title": "Next Card Floats",
+
+  "PERCYJACKSON-DOUBLE_WAVE_PUNCH_POWER.description": "[gold]Unleash[/gold] is treated like attack damage.",
+  "PERCYJACKSON-DOUBLE_WAVE_PUNCH_POWER.smartDescription": "[gold]Unleash[/gold] is treated like attack damage.",
+  "PERCYJACKSON-DOUBLE_WAVE_PUNCH_POWER.title": "Double Wave Punch",
+
+  "PERCYJACKSON-NEXT_TURN_NO_DRAW_POWER.description": "Next turn, you may not draw cards during your turn.",
+  "PERCYJACKSON-NEXT_TURN_NO_DRAW_POWER.smartDescription": "Next turn, you may not draw cards during your turn.",
+  "PERCYJACKSON-NEXT_TURN_NO_DRAW_POWER.title": "Next Turn No Draw",
+
+  "PERCYJACKSON-FROZEN_SHIELD_WOUNDED_POWER.description": "Whenever this creature is attacked, apply [gold]Wounded[/gold] to the attacker.",
+  "PERCYJACKSON-FROZEN_SHIELD_WOUNDED_POWER.smartDescription": "Whenever this creature is attacked, apply [blue]{Amount}[/blue] [gold]Wounded[/gold] to the attacker.",
+  "PERCYJACKSON-FROZEN_SHIELD_WOUNDED_POWER.title": "Frozen Shield"
 }

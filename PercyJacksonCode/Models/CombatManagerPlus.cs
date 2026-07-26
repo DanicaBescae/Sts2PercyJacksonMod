@@ -51,17 +51,11 @@ public class CombatManagerPlus(): CustomSingletonModel(HookType.Combat)
 
     public override Task AfterCardChangedPiles(CardModel card, PileType oldPileType, AbstractModel? clonedBy)
     {
-        if (oldPileType == card.Pile.Type || !card.Keywords.Contains(PercyJacksonCard.FloatKeyword) ||
+        if (card.Pile == null ||
+            oldPileType == card.Pile.Type || !card.Keywords.Contains(PercyJacksonCard.FloatKeyword) ||
             card.Pile.Type != PileType.Hand) return Task.CompletedTask;
-        card.GetCardModelModifier().Floating = false;
+        card.RemoveKeyword(PercyJacksonCard.FloatKeyword);
         card.GiveSingleTurnRetain();
         return Task.CompletedTask;
-    }
-    
-    // Might move this out to separate module for floating, so trymodifykeywordsincombat isn't occupied forever in
-    // this module
-    public override bool TryModifyKeywordsInCombat(CardModel card, ISet<CardKeyword> keywords)
-    {
-        return card.IsFloating() && keywords.Add(PercyJacksonCard.FloatKeyword);
     }
 }

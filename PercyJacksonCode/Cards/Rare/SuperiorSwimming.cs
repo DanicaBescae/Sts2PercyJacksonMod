@@ -13,14 +13,14 @@ public class SuperiorSwimming : PercyJacksonCard
         CardRarity.Rare, TargetType.Self)
     {
         WithCostUpgradeBy(-1);
-        WithPower<StrengthPower>(1);
+        WithTip(FloatKeyword);
+        WithTip(TideKeyword);
     }
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await PowerCmd.Apply<SuperiorSwimmingPower>(choiceContext, Owner.Creature, DynamicVars.Strength.BaseValue,
-            Owner.Creature, this);
+        await PowerCmd.Apply<SuperiorSwimmingPower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
     }
 }

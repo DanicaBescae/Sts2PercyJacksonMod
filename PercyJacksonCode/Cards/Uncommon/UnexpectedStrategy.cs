@@ -14,30 +14,24 @@ public class UnexpectedStrategy : PercyJacksonCard
 {
     public UnexpectedStrategy() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
-        WithTip(ComboStarter);
-        WithKeyword(ComboKeyword);
-        WithKeyword(CardKeyword.Retain);
+        WithTip(ComboKeyword);
         WithKeyword(CardKeyword.Exhaust);
-        WithCostUpgradeBy(-1);
-        WithCards(1);
     }
-    
+
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        var prefs = new CardSelectorPrefs(new LocString("cards", "PERCYJACKSON-UNEXPECTED_STRATEGY.selectionPrompt"),
-            DynamicVars.Cards.IntValue);
-        var cards = (await CardSelectCmd.FromHand(choiceContext, Owner, prefs,
-            (card) => !ComboManager.IsComboCard(card), this)).ToList();
-        
-        if (cards.Count == 0)
-            return;
-        
+        var cards = CardFactory.GetForCombat(Owner,
+            Owner.Character.CardPool.GetUnlockedCards(Owner.UnlockState, Owner.RunState.CardMultiplayerConstraint)
+                .Where(c => !c.Keywords.Contains(ComboKeyword)), 1, Owner.RunState.Rng.CombatCardGeneration).ToList();
+
         foreach (var card in cards)
         {
-            CardCmd.ApplyKeyword(card, ComboStarter);
-            CardCmd.ApplyKeyword(card, ComboKeyword);
+            card.AddKeyword(ComboKeyword);
+            card.EnergyCost.SetThisTurn(0);
         }
+        
+        await CardPileCmd.AddGeneratedCardsToCombat(cards, PileType.Hand, Owner);
     }
 }

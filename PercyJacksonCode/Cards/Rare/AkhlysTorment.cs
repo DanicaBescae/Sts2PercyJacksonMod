@@ -8,17 +8,14 @@ namespace PercyJackson.PercyJacksonCode.Cards.Rare;
 
 public class AkhlysTorment: PercyJacksonCard
 {
-    public AkhlysTorment() : base(2, CardType.Skill, CardRarity.Rare, TargetType.AnyEnemy)
+    public AkhlysTorment() : base(2, CardType.Power, CardRarity.Rare, TargetType.Self)
     {
-        WithKeyword(CardKeyword.Exhaust);
         WithTip(typeof(Guilty));
-        WithPower<TormentedPower>(1, 1);
+        WithCostUpgradeBy(-1);
     }
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        await PowerCmd.Apply<TormentedPower>(choiceContext, play.Target, DynamicVars["TormentedPower"].BaseValue,
-            Owner.Creature, this);
         await PowerCmd.Apply<GuiltyPower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
     }
 }

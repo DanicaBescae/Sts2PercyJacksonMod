@@ -13,7 +13,7 @@ public class Reinvigoration : PercyJacksonCard
     public Reinvigoration() : base(1, CardType.Power,
         CardRarity.Rare, TargetType.Self)
     {
-        WithTip(typeof(Water));
+        WithWater();
         WithPower<StrengthPower>(1, 1);
     }
 

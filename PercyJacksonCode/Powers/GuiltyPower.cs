@@ -17,44 +17,31 @@ public class GuiltyPower: PercyJacksonPower
         PowerType.Debuff;
 
     public override PowerStackType StackType =>
-        PowerStackType.Single;
-
-    private int GetNumCreaturesTormented()
-    {
-        return CombatState.HittableEnemies.Where( c =>
-        {
-            if (c.GetPower<TormentedPower>() == null) return false;
-            return c.GetPower<TormentedPower>().Tormentor == Owner;
-        }).Count();
-    }
+        PowerStackType.Counter;
     
     public override async Task BeforeSideTurnStart(PlayerChoiceContext choiceContext, CombatSide side,
         IReadOnlyList<Creature> participants,
         ICombatState combatState)
     {
         if (side == Owner.Side) return;
-
-        if (Owner.Player is null) return;
         
-        var creaturesTormenting = GetNumCreaturesTormented();
-        
-        var guiltyCards = new CardPileAddResult[creaturesTormenting];
-
-        for (var i = 0; i < creaturesTormenting; i++)
+        var guiltyCards = new CardPileAddResult[Amount];
+        for (var i = 0; i < Amount; i++)
         {
+            var enemy = Owner.Player?.RunState.Rng.CombatTargets.NextItem(CombatState.HittableEnemies);
+            if (enemy == null) return;
+            var hpLoss = enemy.CurrentHp * 0.05M;
+            await CreatureCmd.Damage(choiceContext, enemy, hpLoss, ValueProp.Unblockable | ValueProp.Unpowered, null,
+                null);
+
             var guiltyCard = CombatState.CreateCard<Guilty>(Owner.Player);
             guiltyCard.AddKeyword(CardKeyword.Ethereal);
             guiltyCards[i] =
                 await CardPileCmd.AddGeneratedCardToCombat(guiltyCard, PileType.Draw, Owner.Player,
                     CardPilePosition.Random);
         }
+
         CardCmd.PreviewCardPileAdd(guiltyCards);
         await Cmd.Wait(0.2f);
-    }
-    
-    public override async Task AfterDeath(PlayerChoiceContext choiceContext, Creature creature, bool wasRemovalPrevented, float deathAnimLength)
-    {
-        if (!creature.HasPower<TormentedPower>()) return;
-        if (GetNumCreaturesTormented() == 0) await PowerCmd.Remove(this);
     }
 }

@@ -12,7 +12,7 @@ public class Hydrogenesis : PercyJacksonCard
     public Hydrogenesis() : base(2, CardType.Power,
         CardRarity.Rare, TargetType.Self)
     {
-        WithTip(typeof(Water));
+        WithWater();
         WithKeyword(CardKeyword.Innate, UpgradeType.Add);
         WithVar("Stacks", 1);
     }

@@ -1,4 +1,7 @@
 {
   "PERCYJACKSON-COMBO_X.title": "Combo",
-  "PERCYJACKSON-COMBO_X.description": "Start a [gold]Combo[/gold] if one is not active. Otherwise, unlock an effect after playing at least [blue]{ComboX:diff()}[/blue] {ComboX:plural:attack|consecutive attacks} or Combo {ComboX:plural:card|cards} this turn."
+  "PERCYJACKSON-COMBO_X.description": "Trigger an effect if you have at least [blue]{ComboX:diff()}[/blue] Combo.",
+
+  "PERCYJACKSON-UNLEASH_X.title": "Unleash",
+  "PERCYJACKSON-UNLEASH_X.description": "If you have at least [blue]{UnleashX:diff()}[/blue] [gold]Tide[/gold], spend it to deal [blue]{UnleashX:diff()}[/blue] damage [blue]{UnleashX:diff()}[/blue] times to ALL enemies."
 }

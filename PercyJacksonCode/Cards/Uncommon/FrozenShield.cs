@@ -8,13 +8,13 @@ using PercyJackson.PercyJacksonCode.Powers;
 
 namespace PercyJackson.PercyJacksonCode.Cards.Uncommon;
 
-public class WaveShield : PercyJacksonCard
+public class FrozenShield : PercyJacksonCard
 {
-    public WaveShield() : base(2, CardType.Skill,
+    public FrozenShield() : base(2, CardType.Skill,
         CardRarity.Uncommon, TargetType.Self)
     {
         WithBlock(13, 3);
-        WithPower<SlowPower>(1);
+        WithPower<WoundedPower>(1);
     }
 
     protected override async Task OnPlay(
@@ -22,6 +22,7 @@ public class WaveShield : PercyJacksonCard
         CardPlay play)
     {
         await CommonActions.CardBlock(this, play);
-        await CommonActions.Apply<WaveShieldPower>(choiceContext, Owner.Creature, this, 1);
+        await CommonActions.Apply<FrozenShieldWoundedPower>(choiceContext, Owner.Creature, this,
+            DynamicVars["WoundedPower"].BaseValue);
     }
 }

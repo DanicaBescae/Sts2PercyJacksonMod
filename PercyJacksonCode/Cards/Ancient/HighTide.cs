@@ -21,9 +21,9 @@ public class HighTide: PercyJacksonCard
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        TideManager.UpdateMaxTide(Owner, DynamicVars["Tide"].IntValue);
+        await TideManager.UpdateMaxTide(Owner, DynamicVars["Tide"].IntValue);
         await TideManager.UpdateTide(Owner, DynamicVars["Tide"].IntValue);
-        await CommonActions.CardAttack(this, play.Target, DynamicVars.CalculatedDamage, ValueProp.Move,
-            vfx: "vfx/vfx_attack_blunt", tmpSfx: "blunt_attack.mp3").Execute(choiceContext);
+        await CommonActions.CardAttack(this, play, play.Target, DynamicVars.CalculatedDamage, ValueProp.Move)
+            .Execute(choiceContext);
     }
 }

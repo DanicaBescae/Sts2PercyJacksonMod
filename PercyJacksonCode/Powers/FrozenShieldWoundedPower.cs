@@ -3,42 +3,44 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
+using PercyJackson.PercyJacksonCode.Cards;
 using PercyJackson.PercyJacksonCode.Powers;
 
 namespace PercyJackson.PercyJacksonCode.Powers;
 
-public class WaveShieldPower() : PercyJacksonPower
+public class FrozenShieldWoundedPower() : PercyJacksonPower
 {
     public override PowerType Type =>
         PowerType.Buff;
 
     public override PowerStackType StackType =>
-        PowerStackType.Single;
+        PowerStackType.Counter;
+    
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<WoundedPower>()];
 
     public override async Task AfterDamageReceived(
         PlayerChoiceContext choiceContext,
         Creature target,
-        DamageResult _,
+        DamageResult result,
         ValueProp props,
         Creature? dealer,
-        CardModel? __)
+        CardModel? cardSource)
     {
-        if (target != Owner || dealer == null || !props.IsPoweredAttack())
+        if (target != Owner || !props.IsPoweredAttack() || dealer == null)
             return;
-        if (dealer.HasPower<SlowPower>()) return;
-        await PowerCmd.Apply<WaveShieldSlowPower>(choiceContext, dealer, 1, Owner, null);
+        _ = await PowerCmd.Apply<WoundedPower>(choiceContext, dealer, Amount, Owner, null);
     }
 
-    public override async Task AfterSideTurnEnd(
-        PlayerChoiceContext choiceContext,
+    public override async Task AfterSideTurnStart(
         CombatSide side,
-        IEnumerable<Creature> participants)
+        IReadOnlyList<Creature> participants,
+        ICombatState combatState)
     {
-        if (Owner.Side == side)
+        if (!participants.Contains(Owner))
             return;
-        await PowerCmd.Remove(this);
+        await PowerCmd.Decrement(this);
     }
 }

@@ -16,7 +16,6 @@ public class Absorb : PercyJacksonCard
     public Absorb() : base(2, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
         WithKeyword(TideKeyword);
-        WithEnergy(1);
         WithCostUpgradeBy(-1);
     }
 
@@ -25,6 +24,6 @@ public class Absorb : PercyJacksonCard
         CardPlay play)
     {
         await PlayerCmd.GainEnergy(Owner.PlayerCombatState.Tide().CurrentTide, Owner);
-        await TideManager.UpdateTide(Owner, Owner.PlayerCombatState.Tide().CurrentTide, true);
+        await TideManager.UpdateTide(Owner, Owner.PlayerCombatState.Tide().CurrentTide / 2, true);
     }
 }

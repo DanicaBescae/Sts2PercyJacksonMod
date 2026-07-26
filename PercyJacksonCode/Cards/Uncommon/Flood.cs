@@ -6,19 +6,19 @@ using PercyJackson.PercyJacksonCode.Powers;
 
 namespace PercyJackson.PercyJacksonCode.Cards.Uncommon;
 
-public class LetItBe : PercyJacksonCard
+public class Flood : PercyJacksonCard
 {
-    public LetItBe() : base(1, CardType.Power,
+    public Flood() : base(1, CardType.Power,
         CardRarity.Uncommon, TargetType.Self)
     {
-        WithCards(1, 1);
+        WithVar("PowDamage", 6, 3);
     }
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await CommonActions.Apply<LetItBePower>(choiceContext, Owner.Creature, this,
-            DynamicVars.Cards.BaseValue);
+        await CommonActions.Apply<FloodPower>(choiceContext, Owner.Creature, this,
+            DynamicVars["PowDamage"].BaseValue);
     }
 }

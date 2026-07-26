@@ -8,7 +8,7 @@ namespace PercyJackson.PercyJacksonCode.Cards.Uncommon;
 
 public class Tetanus : PercyJacksonCard
 {
-    public Tetanus() : base(1, CardType.Power,
+    public Tetanus() : base(2, CardType.Power,
         CardRarity.Uncommon, TargetType.Self)
     {
         WithCostUpgradeBy(-1);

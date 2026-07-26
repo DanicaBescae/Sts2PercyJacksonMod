@@ -10,13 +10,12 @@ namespace PercyJackson.PercyJacksonCode.Cards.Rare;
 
 public class CategoryFive : PercyJacksonCard
 {
-    protected override bool IsPlayable => CombatManagerPlus.GetTimesShuffledThisCombat(Owner) >= DynamicVars["ShuffleCount"].BaseValue;
+    protected override bool IsPlayable => CardPile.GetCards(Owner, PileType.Hand).Count() >= CardPile.MaxCardsInHand;
     
     public CategoryFive() : base(0, CardType.Attack,
         CardRarity.Rare, TargetType.AllEnemies)
     {
         WithDamage(30, 10);
-        WithVar("ShuffleCount", 5);
     }
 
     protected override async Task OnPlay(

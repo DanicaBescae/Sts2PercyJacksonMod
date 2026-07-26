@@ -13,7 +13,7 @@ public class DeepCuts: PercyJacksonCard
 {
     public DeepCuts() : base(1, CardType.Skill, CardRarity.Common, TargetType.AnyEnemy)
     {
-        WithPower<WoundedPower>(2,1);
+        WithPower<WoundedPower>(6, 2);
         WithKeyword(CardKeyword.Exhaust);
     }
 

@@ -32,11 +32,14 @@ public class FreeTheAquarium: PercyJacksonCard
 
         foreach (var c in cards)
         {
-            if (c.Type is not (CardType.Attack or CardType.Skill)) continue;
-            var cardClone = c.CreateClone();
-            cardClone.EnergyCost.SetUntilPlayed(0);
-            _ = copiesMade.Append(CardPileCmd
-                .AddGeneratedCardToCombat(cardClone, PileType.Draw, Owner, CardPilePosition.Random).Result);
+            if (c.Type is CardType.Attack or CardType.Skill)
+            {
+                var cardClone = c.CreateClone();
+                cardClone.EnergyCost.SetUntilPlayed(0);
+                _ = copiesMade.Append(CardPileCmd
+                    .AddGeneratedCardToCombat(cardClone, PileType.Draw, Owner, CardPilePosition.Random).Result);
+            }
+            await CardCmd.Exhaust(choiceContext, c);
         }
 
         CardCmd.PreviewCardPileAdd(copiesMade);

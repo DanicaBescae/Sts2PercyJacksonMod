@@ -15,11 +15,10 @@ public class LordOfTheBathroom : PercyJacksonCard
     public LordOfTheBathroom() : base(0, CardType.Attack,
         CardRarity.Common, TargetType.AnyEnemy)
     {
-        WithDamage(4, 2);
-        WithCards(2);
-        WithTip(typeof(Water));
-        WithTip(UnleashKeyword);
-        WithVar("Unleash", 2);
+        WithDamage(5, 2);
+        WithCards(3);
+        WithWater();
+        WithUnleash(3);
     }
 
     protected override async Task OnPlay(
@@ -27,7 +26,7 @@ public class LordOfTheBathroom : PercyJacksonCard
         CardPlay play)
     {
         await CommonActions.CardAttack(this, play).Execute(choiceContext);
-        await TideManager.Unleash(choiceContext, CombatState, Owner, DynamicVars["Unleash"].IntValue);
+        await TideManager.Unleash(choiceContext, CombatState, Owner, DynamicVars["UnleashX"].IntValue);
         var cards = new List<CardModel>();
         for (var i = 0; i < DynamicVars["Cards"].IntValue; i++)
             cards.Add(CombatState.CreateCard<Water>(Owner));

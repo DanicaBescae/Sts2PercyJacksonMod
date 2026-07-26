@@ -12,13 +12,12 @@ public class TideSwept: PercyJacksonCard
     public TideSwept() : base(1, CardType.Skill, CardRarity.Common, TargetType.Self)
     {
         WithBlock(7, 3);
-        WithTip(typeof(Water));
+        WithWater();
     }
     
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CommonActions.CardBlock(this, DynamicVars.Block, cardPlay);
-        var water = CombatState.CreateCard<Water>(Owner);
-        await CardPileCmd.Add(water, PileType.Draw, CardPilePosition.Top);
+        await CardPileCmd.AddToCombatAndPreview<Water>(Owner.Creature, PileType.Draw, 1, Owner);
     }
 }

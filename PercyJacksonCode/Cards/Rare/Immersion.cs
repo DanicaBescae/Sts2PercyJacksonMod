@@ -12,7 +12,7 @@ public class Immersion: PercyJacksonCard
     public Immersion() : base(0, CardType.Skill, CardRarity.Rare, TargetType.Self)
     {
         WithEnergy(1,1);
-        WithTip(typeof(Water));
+        WithWater();
         WithKeyword(CardKeyword.Exhaust);
     }
 

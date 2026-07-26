@@ -15,9 +15,6 @@ namespace PercyJackson.PercyJacksonCode.Fields;
 
 public class PercyJacksonFields
 {
-    public static readonly SpireField<CardModel, CardModelExtensions.PercyJacksonCardModifier> Modifier =
-        new(card => new CardModelExtensions.PercyJacksonCardModifier(card));
-
     public static readonly SpireField<PlayerCombatState, PlayerCombatStateExtensions.TideCombatState> TideCombatState =
         new(() => null);
 

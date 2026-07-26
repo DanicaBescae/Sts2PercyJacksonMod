@@ -9,11 +9,11 @@ namespace PercyJackson.PercyJacksonCode.Cards.Uncommon;
 
 public class DeepSeaTreasure : PercyJacksonCard
 {
-    public DeepSeaTreasure() : base(2, CardType.Power,
+    public DeepSeaTreasure() : base(1, CardType.Power,
         CardRarity.Uncommon, TargetType.Self)
     {
-        WithTip(typeof(Water));
-        WithCostUpgradeBy(-1);
+        WithWater();
+        WithKeyword(CardKeyword.Innate, UpgradeType.Add);
     }
 
     protected override async Task OnPlay(

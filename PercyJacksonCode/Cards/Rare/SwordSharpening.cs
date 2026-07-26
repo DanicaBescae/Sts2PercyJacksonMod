@@ -37,7 +37,7 @@ public class SwordSharpening: PercyJacksonCard
     public SwordSharpening() : base(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
     {
         WithVar("SharpeningAmount", 1);
-        WithVar("Increase", 1);
+        WithVar("Increase", 2);
         WithKeyword(CardKeyword.Retain, UpgradeType.Add);
         WithKeyword(CardKeyword.Exhaust);
     }

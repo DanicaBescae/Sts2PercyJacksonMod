@@ -12,7 +12,7 @@ using PercyJackson.PercyJacksonCode.Powers;
 
 namespace PercyJackson.PercyJacksonCode.Powers;
 
-public class TeamworkPower() : PercyJacksonPower, IAfterComboEnded
+public class ResourcefulPower() : PercyJacksonPower, IAfterComboEnded
 {
     public override PowerType Type =>
         PowerType.Buff;

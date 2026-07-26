@@ -14,7 +14,7 @@ using PercyJackson.PercyJacksonCode.Powers;
 
 namespace PercyJackson.PercyJacksonCode.Powers;
 
-public class LetItBePower() : PercyJacksonPower
+public class FloodPower() : PercyJacksonPower
 {
     public override PowerType Type =>
         PowerType.Buff;
@@ -27,6 +27,6 @@ public class LetItBePower() : PercyJacksonPower
     public override async Task AfterCardDrawn(PlayerChoiceContext choiceContext, CardModel card, bool fromHandDraw)
     {
         if (!card.Keywords.Contains(CardKeyword.Unplayable) || card.Owner != Owner.Player) return;
-        await CardPileCmd.Draw(choiceContext, Amount, Owner.Player);
+        await CreatureCmd.Damage(choiceContext, CombatState.HittableEnemies, Amount, ValueProp.Unpowered, Owner);
     }
 }

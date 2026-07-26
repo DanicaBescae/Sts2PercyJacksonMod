@@ -4,20 +4,20 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using PercyJackson.PercyJacksonCode.Cards;
 using PercyJackson.PercyJacksonCode.Cards.Token;
+using PercyJackson.PercyJacksonCode.Models;
 
 namespace PercyJackson.PercyJacksonCode.Cards.Uncommon;
 
-public class WaveAfterWave : PercyJacksonCard
+public class ADamProblem : PercyJacksonCard
 {
-    public WaveAfterWave() : base(2, CardType.Attack,
-        CardRarity.Uncommon, TargetType.AllEnemies)
+    public ADamProblem() : base(2, CardType.Skill,
+        CardRarity.Uncommon, TargetType.Self)
     {
-        WithDamage(6);
-        WithCards(2, 3);
+        WithCards(2, 1);
         WithCalculatedVar("HitCount", 0,
             (c, _) => Math.Min(CardPile.MaxCardsInHand,
                 PileType.Hand.GetPile(c.Owner).Cards.Count + c.DynamicVars.Cards.IntValue));
-        WithTip(typeof(Water));
+        WithWater();
     }
 
     protected override async Task OnPlay(
@@ -30,9 +30,6 @@ public class WaveAfterWave : PercyJacksonCard
             await CardPileCmd.Add(water, PileType.Hand);
         }
 
-        await CommonActions
-            .CardAttack(this, play,
-                hitCount: Math.Min(CardPile.MaxCardsInHand, PileType.Hand.GetPile(Owner).Cards.Count))
-            .Execute(choiceContext);
+        await TideManager.Unleash(choiceContext, CombatState, Owner, PileType.Hand.GetPile(Owner).Cards.Count);
     }
 }

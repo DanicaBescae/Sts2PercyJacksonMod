@@ -138,7 +138,6 @@ public class ComboManager(): CustomSingletonModel(HookType.Combat)
         if (_cardToIncrease != null && cardPlay.Card == _cardToIncrease) _cardToIncrease = null;
     }
     
-    /*
     public override async Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
     {
         if (CombatManager.Instance.IsOverOrEnding || side != CombatSide.Player) return;
@@ -149,7 +148,7 @@ public class ComboManager(): CustomSingletonModel(HookType.Combat)
             var combo = player.Player.PlayerCombatState.Combo();
             await ClearCombo(choiceContext, combatState, combo);
         }
-    }*/
+    }
 
     public static bool IsComboChainCard(CardModel card)
     {
@@ -159,20 +158,20 @@ public class ComboManager(): CustomSingletonModel(HookType.Combat)
     public static bool IsComboCard(CardModel card)
     {
         return IsComboChainCard(card) ||
-               card.Keywords.Contains(PercyJacksonCard.ComboStarter) ||
+               card.Keywords.Contains(PercyJacksonCard.ComboKeyword) ||
                card.Owner.HasPower<ImprovisingPower>();
     }
 
     public static bool WillIncreaseCombo(CardModel card)
     {
         return card.Type == CardType.Attack || IsComboChainCard(card) ||
-               card.Keywords.Contains(PercyJacksonCard.ComboStarter) ||
+               card.Keywords.Contains(PercyJacksonCard.ComboKeyword) ||
                card.Owner.HasPower<ImprovisingPower>();
     }
 
     private static bool StartsCombo(CardModel card, int currentCombo)
     {
-        return (card.Keywords.Contains(PercyJacksonCard.ComboStarter) || IsComboChainCard(card)) && currentCombo == 0;
+        return (card.Keywords.Contains(PercyJacksonCard.ComboKeyword) || IsComboChainCard(card)) && currentCombo == 0;
     }
 
     private static async Task UpdateCombo(PlayerChoiceContext choiceContext, ICombatState combatState,

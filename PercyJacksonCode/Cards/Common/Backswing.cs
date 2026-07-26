@@ -22,7 +22,7 @@ public class Backswing : PercyJacksonCard
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await CommonActions.CardAttack(this, play, vfx: "vfx/vfx_attack_blunt", tmpSfx: "blunt_attack.mp3")
+        await CommonActions.CardAttack(this, play)
             .Execute(choiceContext);
         if (IsComboComplete(this))
         {

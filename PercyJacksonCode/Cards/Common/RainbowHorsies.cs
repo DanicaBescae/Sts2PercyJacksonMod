@@ -11,8 +11,8 @@ public class RainbowHorsies : PercyJacksonCard
     public RainbowHorsies() : base(1, CardType.Attack, CardRarity.Common, TargetType.RandomEnemy)
     {
         WithDamage(3);
-        WithVar("HitCount", 2, 3);
-        WithTide(2, 3);
+        WithVar("HitCount", 2, 1);
+        WithTide(2, 1);
     }
 
     protected override async Task OnPlay(

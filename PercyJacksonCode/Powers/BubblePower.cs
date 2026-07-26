@@ -2,7 +2,9 @@
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.ValueProps;
+using PercyJackson.PercyJacksonCode.Cards;
 using PercyJackson.PercyJacksonCode.Hooks;
 using PercyJackson.PercyJacksonCode.Powers;
 
@@ -16,6 +18,7 @@ public class BubblePower() : PercyJacksonPower, IOnMaxTideChanged
     public override PowerStackType StackType =>
         PowerStackType.Counter;
 
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromKeyword(PercyJacksonCard.TideKeyword)];
 
     public async Task OnMaxTideChanged(PlayerChoiceContext choiceContext, Player player, bool fromOverflow)
     {

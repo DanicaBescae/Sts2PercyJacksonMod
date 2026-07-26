@@ -12,6 +12,7 @@ public class PermanentScarring : PercyJacksonCard
         CardRarity.Rare, TargetType.Self)
     {
         WithTip(typeof(WoundedPower));
+        WithCostUpgradeBy(-1);
     }
 
     protected override async Task OnPlay(

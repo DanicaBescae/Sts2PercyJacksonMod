@@ -11,9 +11,8 @@ public class BladeTricks : PercyJacksonCard
     public BladeTricks() : base(1, CardType.Power,
         CardRarity.Uncommon, TargetType.Self)
     {
-        WithKeyword(ComboKeyword);
-        WithTip(CardKeyword.Retain);
-        WithKeyword(CardKeyword.Innate, UpgradeType.Add);
+        WithKeyword(ComboKeyword, UpgradeType.Add);
+        WithTip(FloatKeyword);
     }
 
     protected override async Task OnPlay(

@@ -21,17 +21,20 @@ public class Eruption : PercyJacksonCard
 {
     public Eruption() : base(2, CardType.Skill, CardRarity.Uncommon, TargetType.AllEnemies)
     {
-        WithPower<WoundedPower>(10, 5);
-        WithPower<WeakPower>(1);
+        WithUnleash(3);
+        WithPower<VulnerablePower>(1, 1);
+        WithPower<WeakPower>(1, 1);
+        WithKeyword(CardKeyword.Exhaust);
     }
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
+        await TideManager.Unleash(choiceContext, CombatState, Owner, DynamicVars["UnleashX"].IntValue);
         foreach (var enemy in CombatState.HittableEnemies)
         {
-            await PowerCmd.Apply<WoundedPower>(choiceContext, enemy, DynamicVars["WoundedPower"].BaseValue,
+            await PowerCmd.Apply<VulnerablePower>(choiceContext, enemy, DynamicVars["VulnerablePower"].BaseValue,
                 Owner.Creature,
                 this);
             await PowerCmd.Apply<WeakPower>(choiceContext, enemy, DynamicVars["WeakPower"].BaseValue,

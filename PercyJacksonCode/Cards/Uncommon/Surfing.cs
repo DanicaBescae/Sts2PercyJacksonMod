@@ -8,9 +8,9 @@ using PercyJackson.PercyJacksonCode.Hooks;
 
 namespace PercyJackson.PercyJacksonCode.Cards.Uncommon;
 
-public class RainbowHorse : PercyJacksonCard, IAfterWaterActivated
+public class Surfing : PercyJacksonCard, IAfterWaterActivated
 {
-    public RainbowHorse() : base(2, CardType.Attack,
+    public Surfing() : base(2, CardType.Attack,
         CardRarity.Uncommon, TargetType.AnyEnemy)
     {
         WithDamage(15, 5);

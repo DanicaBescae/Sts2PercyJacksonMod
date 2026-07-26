@@ -15,23 +15,23 @@ public class SeasEmbrace : PercyJacksonCard
 {
     public SeasEmbrace() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
-        WithBlock(10, 3);
-        WithPower<VigorPower>(3, 1);
-        WithTip(typeof(Water));
+        WithBlock(3, 1);
+        WithPower<VigorPower>(1);
+        WithWater();
     }
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await CommonActions.CardBlock(this, play);
-        await PowerCmd.Apply<VigorPower>(choiceContext, Owner.Creature, DynamicVars["VigorPower"].BaseValue,
-            Owner.Creature, this);
         await CreatureCmd.TriggerAnim(Owner.Creature, "Cast", Owner.Character.CastAnimDelay);
         foreach (var original in PileType.Hand.GetPile(Owner).Cards.Where(c => c.Type != CardType.Attack).ToList())
         {
             var card = CombatState.CreateCard<Water>(Owner);
             await CardCmd.Transform(original, card);
+            await CommonActions.CardBlock(this, play);
+            await PowerCmd.Apply<VigorPower>(choiceContext, Owner.Creature, DynamicVars["VigorPower"].BaseValue,
+                Owner.Creature, this);
         }
     }
 }

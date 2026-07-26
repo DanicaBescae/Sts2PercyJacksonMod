@@ -1,4 +1,5 @@
 ﻿using BaseLib.Abstracts;
+using BaseLib.Extensions;
 using BaseLib.Utils;
 using Godot;
 using MegaCrit.Sts2.Core.Combat;
@@ -11,6 +12,7 @@ using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
 using PercyJackson.PercyJacksonCode.Extensions;
 using PercyJackson.PercyJacksonCode.Hooks;
+using PercyJackson.PercyJacksonCode.Powers;
 
 namespace PercyJackson.PercyJacksonCode.Models;
 
@@ -62,8 +64,16 @@ public class TideManager(): CustomSingletonModel(HookType.Combat)
         await UpdateTide(player, amount, true);
         for (var i = 0; i < actualUnleashAmount; i++)
         {
-            await CreatureCmd.Damage(choiceContext, combatState.HittableEnemies.ToList(), actualUnleashAmount,
-                ValueProp.Unpowered, player.Creature);
+            if (player.HasPower<DoubleWavePunchPower>())
+            {
+                await CreatureCmd.Damage(choiceContext, combatState.HittableEnemies.ToList(), actualUnleashAmount,
+                    ValueProp.Move, player.Creature);
+            }
+            else
+            {
+                await CreatureCmd.Damage(choiceContext, combatState.HittableEnemies.ToList(), actualUnleashAmount,
+                    ValueProp.Unpowered, player.Creature);
+            }
         }
     }
 

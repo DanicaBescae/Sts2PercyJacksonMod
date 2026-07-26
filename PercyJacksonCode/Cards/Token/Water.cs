@@ -17,6 +17,7 @@ public class Water: ConstructedCardModel
     {
         WithKeyword(CardKeyword.Unplayable);
         WithKeyword(CardKeyword.Exhaust);
+        WithKeyword(PercyJacksonCard.FloatKeyword);
         WithCards(2);
     }
 

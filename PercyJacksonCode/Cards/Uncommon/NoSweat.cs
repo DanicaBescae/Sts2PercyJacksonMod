@@ -12,7 +12,7 @@ public class NoSweat : PercyJacksonCard
     {
         WithEnergy(1);
         WithCostUpgradeBy(-1);
-        WithKeyword(ComboKeyword);
+        WithTip(ComboKeyword);
     }
 
     protected override async Task OnPlay(

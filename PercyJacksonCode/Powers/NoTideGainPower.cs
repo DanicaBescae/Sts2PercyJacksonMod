@@ -4,6 +4,8 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
+using PercyJackson.PercyJacksonCode.Cards;
 using PercyJackson.PercyJacksonCode.Hooks;
 
 namespace PercyJackson.PercyJacksonCode.Powers;
@@ -13,6 +15,8 @@ public class NoTideGainPower: PercyJacksonPower, IShouldGainTide
     public override PowerType Type => PowerType.Debuff;
 
     public override PowerStackType StackType => PowerStackType.Single;
+    
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromKeyword(PercyJacksonCard.TideKeyword)];
 
     public bool ShouldGainTide(PlayerChoiceContext choiceContext, Player player)
     {

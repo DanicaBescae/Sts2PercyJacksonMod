@@ -8,7 +8,7 @@ public class QuickParry : PercyJacksonCard
 {
     public QuickParry() : base(0, CardType.Skill, CardRarity.Common, TargetType.Self)
     {
-        WithBlock(4, 2);
+        WithBlock(3, 2);
         WithCombo(1);
     }
 

@@ -9,8 +9,7 @@ public class StLouisArch: PercyJacksonCard
 {
     public StLouisArch() : base(2, CardType.Skill, CardRarity.Common, TargetType.Self)
     {
-        WithTip(UnleashKeyword);
-        WithVar("Unleash", 2);
+        WithUnleash(2);
         WithBlock(15, 5);
     }
 
@@ -19,6 +18,6 @@ public class StLouisArch: PercyJacksonCard
         CardPlay play)
     {
         await CommonActions.CardBlock(this, play);
-        await TideManager.Unleash(choiceContext, CombatState, Owner, DynamicVars["Unleash"].IntValue);
+        await TideManager.Unleash(choiceContext, CombatState, Owner, DynamicVars["UnleashX"].IntValue);
     }
 }

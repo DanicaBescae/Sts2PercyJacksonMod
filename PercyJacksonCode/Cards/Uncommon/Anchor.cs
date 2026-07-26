@@ -10,10 +10,10 @@ namespace PercyJackson.PercyJacksonCode.Cards.Uncommon;
 
 public class Anchor : PercyJacksonCard
 {
-    public Anchor() : base(4, CardType.Attack,
+    public Anchor() : base(5, CardType.Attack,
         CardRarity.Uncommon, TargetType.AnyEnemy)
     {
-        WithDamage(36, 42);
+        WithDamage(42, 10);
         WithVar("EnergyDecrease", 1);
         WithTip(CardKeyword.Unplayable);
     }

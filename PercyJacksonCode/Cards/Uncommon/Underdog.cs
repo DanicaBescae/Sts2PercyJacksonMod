@@ -13,38 +13,14 @@ public class Underdog: PercyJacksonCard
 {
     public Underdog() : base(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
     {
-        WithDamage(9, 11);
-        WithPower<VulnerablePower>(2);
+        WithDamage(5, 2);
     }
-    
-    protected override bool ShouldGlowGoldInternal
-    {
-        get
-        {
-            return CombatState != null && CombatState.HittableEnemies.Any (e =>
-            {
-                var monster = e.Monster;
-                return monster is { IntendsToAttack: false };
-            });
-        }
-    }
+
+    protected override bool ShouldGlowGoldInternal => DynamicVars.Damage.PreviewValue > 10;
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        await CommonActions.CardAttack(this, play.Target, DynamicVars.Damage.BaseValue, ValueProp.Move)
-            .Execute(choiceContext);
-        if (play.Target.Monster is { IntendsToAttack: true })
-            return;
-        await PowerCmd.Apply<VulnerablePower>(choiceContext, play.Target, DynamicVars["VulnerablePower"].BaseValue,
-            Owner.Creature, this);
-    }
-
-    public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props, Creature? dealer,
-        CardModel? cardSource, CardPlay? cardPlay)
-    {
-        return cardSource != this || target == null || dealer != Owner.Creature || !props.IsPoweredAttack() ||
-               target.Monster is { IntendsToAttack: true }
-            ? 1M
-            : 2M;
+        var hits = DynamicVars.Damage.PreviewValue > 10 ? 2 : 1;
+        await CommonActions.CardAttack(this, play, hitCount: hits).Execute(choiceContext);
     }
 }

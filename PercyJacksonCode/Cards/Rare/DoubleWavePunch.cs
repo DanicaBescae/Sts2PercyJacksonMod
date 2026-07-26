@@ -6,13 +6,12 @@ using PercyJackson.PercyJacksonCode.Powers;
 
 namespace PercyJackson.PercyJacksonCode.Cards.Rare;
 
-public class Teamwork : PercyJacksonCard
+public class DoubleWavePunch : PercyJacksonCard
 {
-    public Teamwork() : base(3, CardType.Power,
+    public DoubleWavePunch() : base(2, CardType.Power,
         CardRarity.Rare, TargetType.Self)
     {
-        WithKeyword(ComboKeyword);
-        WithCards(1);
+        WithUnleash(0, isAction: false);
         WithCostUpgradeBy(-1);
     }
 
@@ -20,6 +19,6 @@ public class Teamwork : PercyJacksonCard
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await PowerCmd.Apply<TeamworkPower>(choiceContext, Owner.Creature, DynamicVars.Cards.BaseValue, Owner.Creature, this);
+        await PowerCmd.Apply<DoubleWavePunchPower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
     }
 }

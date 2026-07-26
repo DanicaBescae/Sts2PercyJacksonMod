@@ -36,6 +36,6 @@ public class AchillesHeelPower: PercyJacksonPower
         Creature? dealer,
         CardModel? cardSource, CardPlay? cardPlay)
     {
-        return target != Owner || !props.IsPoweredAttack() ? 1M : 2M;
+        return target != Owner || !props.IsPoweredAttack() ? 1M : 1.5M;
     }
 }

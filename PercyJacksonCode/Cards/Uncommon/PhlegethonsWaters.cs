@@ -17,7 +17,7 @@ public class PhlegethonsWaters : PercyJacksonCard
         CardRarity.Uncommon, TargetType.Self)
     {
         WithTip(typeof(Burn));
-        WithCards(2);
+        WithCards(1);
         WithPower<DexterityPower>(1, 1);
         WithPower<StrengthPower>(1, 1);
     }

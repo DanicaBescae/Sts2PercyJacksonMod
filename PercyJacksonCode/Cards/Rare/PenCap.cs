@@ -24,14 +24,15 @@ public class PenCap : PercyJacksonCard
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await CommonActions.CardAttack(this, play.Target, vfx: "vfx/vfx_attack_blunt", tmpSfx: "blunt_attack.mp3").Execute(choiceContext);
+        await CommonActions.CardAttack(this, play).Execute(choiceContext);
     }
 
     public override async Task AfterCardPlayedLate(
         PlayerChoiceContext choiceContext,
         CardPlay cardPlay)
     {
-        if (cardPlay.Card.Owner != Owner || cardPlay.Card.Type != CardType.Attack || Pile.Type == PileType.Hand ||
+        if (cardPlay.Card.Owner != Owner || cardPlay.Card == this || cardPlay.Card.Type != CardType.Attack ||
+            Pile.Type == PileType.Hand ||
             CombatManager.Instance.History.CardPlaysFinished.Count() % DynamicVars.Cards.IntValue != 0)
             return;
         await CardPileCmd.Add(this, PileType.Hand);

@@ -13,7 +13,7 @@ public class Resurface: PercyJacksonCard
 {
     public Resurface() : base(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
     {
-        WithDamage(4, 2);
+        WithDamage(6, 2);
         WithCards(1);
         WithKeyword(CardKeyword.Exhaust, UpgradeType.Remove);
     }

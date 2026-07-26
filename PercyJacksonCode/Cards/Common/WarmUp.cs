@@ -8,10 +8,10 @@ namespace PercyJackson.PercyJacksonCode.Cards.Common;
 
 public class WarmUp: PercyJacksonCard
 {
-    public WarmUp() : base(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+    public WarmUp() : base(0, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
     {
-        WithComboStarter();
-        WithPower<DexterityPower>(1);
+        WithKeyword(ComboKeyword);
+        WithPower<VigorPower>(2);
         WithDamage(4, 2);
     }
 
@@ -20,7 +20,7 @@ public class WarmUp: PercyJacksonCard
         CardPlay play)
     {
         await CommonActions.CardAttack(this, play).Execute(choiceContext);
-        await PowerCmd.Apply<DexterityPower>(choiceContext, Owner.Creature, DynamicVars["VulnerablePower"].IntValue,
+        await PowerCmd.Apply<VigorPower>(choiceContext, Owner.Creature, DynamicVars["VigorPower"].IntValue,
             Owner.Creature, this);
     }
 }

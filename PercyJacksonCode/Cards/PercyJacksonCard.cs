@@ -5,6 +5,7 @@ using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
+using PercyJackson.PercyJacksonCode.Cards.Token;
 using PercyJackson.PercyJacksonCode.Character;
 using PercyJackson.PercyJacksonCode.DynamicVars;
 using PercyJackson.PercyJacksonCode.Extensions;
@@ -23,10 +24,7 @@ public abstract class PercyJacksonCard(int cost, CardType type, CardRarity rarit
     [CustomEnum, KeywordProperties(AutoKeywordPosition.Before)]
     public static CardKeyword FloatKeyword;
     
-    [CustomEnum, KeywordProperties(AutoKeywordPosition.Before)]
-    public static CardKeyword ComboStarter;
-    
-    [CustomEnum]
+    [CustomEnum, KeywordProperties(AutoKeywordPosition.After)]
     public static CardKeyword ComboKeyword;
     
     [CustomEnum]
@@ -68,13 +66,6 @@ public abstract class PercyJacksonCard(int cost, CardType type, CardRarity rarit
         return _temporaryCombos.RemoveAll(c => c.ClearsWhenTurnEnds);
     }
 
-    protected PercyJacksonCard WithComboStarter()
-    {
-        WithKeyword(ComboStarter);
-        WithKeyword(ComboKeyword);
-        return this;
-    }
-
     /// <summary>
     /// Generates a DynamicVar with base values, adds tooltip, and sets up this card for Combos.
     /// </summary>
@@ -85,6 +76,7 @@ public abstract class PercyJacksonCard(int cost, CardType type, CardRarity rarit
     protected PercyJacksonCard WithCombo(int baseVal, int upgrade = 0, bool needCombo=false)
     {
         WithVar(new ComboVar(baseVal).WithUpgrade(upgrade));
+        WithKeyword(ComboKeyword);
         ComboNeeded = IsUpgraded ? upgrade : baseVal;
         //MainFile.Logger.Info("Combo needed in WithCombo function: " + ComboNeeded + " for card: " + this);
         NeedComboToPlay = needCombo;
@@ -99,6 +91,28 @@ public abstract class PercyJacksonCard(int cost, CardType type, CardRarity rarit
     {
         WithVar(new DynamicVar("Tide", baseVal).WithUpgrade(upgrade));
         WithKeyword(TideKeyword);
+        return this;
+    }
+    
+    protected PercyJacksonCard WithUnleash(int baseVal, int upgrade = 0, bool isAction = true)
+    {
+        WithTip(TideKeyword);
+        if (isAction)
+        {
+            WithVar(new UnleashVar(baseVal).WithUpgrade(upgrade));
+            WithKeyword(UnleashKeyword);
+        }
+        else
+        {
+            WithTip(UnleashKeyword);
+        }
+        return this;
+    }
+    
+    protected PercyJacksonCard WithWater()
+    {
+        WithTip(typeof(Water));
+        WithTip(FloatKeyword);
         return this;
     }
 
@@ -122,7 +136,6 @@ public abstract class PercyJacksonCard(int cost, CardType type, CardRarity rarit
     public override bool ShouldPlay(CardModel card, AutoPlayType autoPlayType)
     {
         if (card.Owner.HasPower<ImprovisingPower>()) return true;
-        if (card.Keywords.Contains(ComboStarter)) return card.Owner.PlayerCombatState.Combo().CurrentComboCount == 0;
         if (!ComboManager.IsComboChainCard(card)) return true;
         
         if (card is PercyJacksonCard pjoCard) return IsComboComplete(pjoCard) || !pjoCard.NeedComboToPlay;
